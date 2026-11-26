@@ -1,16 +1,17 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI Engineering Roadmap 2026 — Master Tracker</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>AI Engineering Study Hub 2026 — Master Tracker</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,600;0,6..72,700;1,6..72,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* ==========================================================================
-   AI ENGINEERING ROADMAP 2026 — MODERN DESIGN SYSTEM
-   Inspired by ai-engineer-roadmap-2026.vercel.app
+   AI ENGINEERING STUDY HUB 2026 — QUIET EDITORIAL + TECHNICAL DOCS
    ========================================================================== */
 
 [hidden] {
@@ -18,83 +19,173 @@
 }
 
 :root {
-  /* Typography: Restrained IBM Plex family with robust system fallbacks */
-  --font-display: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-  --font-body: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-  --font-mono: 'IBM Plex Mono', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-d: 'Newsreader', Georgia, serif;
+  --font-body: 'Source Serif 4', Georgia, serif;
+  --font-ui: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 
-  /* 7 Coordinated Earth & Mineral Editorial Phase Colors (Strictly No Purple / Violet / Fuchsia) */
-  --phase-1: #2563eb; /* Steel Blue */
-  --phase-1-glow: rgba(37, 99, 235, 0.1);
-  --phase-2: #0d9488; /* Muted Teal */
-  --phase-2-glow: rgba(13, 148, 136, 0.1);
-  --phase-3: #16a34a; /* Forest Green */
-  --phase-3-glow: rgba(22, 163, 74, 0.1);
-  --phase-4: #d97706; /* Warm Ochre */
-  --phase-4-glow: rgba(217, 119, 6, 0.1);
-  --phase-5: #ea580c; /* Terra Cotta / Rust */
-  --phase-5-glow: rgba(234, 88, 12, 0.1);
-  --phase-6: #dc2626; /* Deep Brick Red */
-  --phase-6-glow: rgba(220, 38, 38, 0.1);
-  --phase-7: #475569; /* Slate / Stone */
-  --phase-7-glow: rgba(71, 85, 105, 0.1);
+  --measure: 66ch;
+  --text-body: 1.0625rem;
+  --line-body: 1.62;
 
-  /* Restrained Architectural Radii */
-  --r-xs: 2px;
-  --r-sm: 4px;
-  --r-md: 6px;
-  --r-lg: 6px;
-  --r-xl: 8px;
-  --r-pill: 4px; /* Deprecated: strictly rectangular 4px */
-  --transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  --r-xs: 4px;
+  --r-sm: 6px;
+  --r-md: 10px;
+  --r-lg: 14px;
+
+  --ease-ui: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast: 140ms;
+  --dur-med: 200ms;
 }
 
-/* Dark Theme (Technical Charcoal & Paper) */
-[data-theme="dark"] {
-  --bg: #0d1117;
-  --bg-gutter: #090d13;
-  --surf: #161b22;
-  --surf-raised: #21262d;
-  --surf-hover: #30363d;
-  --border: #30363d;
-  --border-strong: #8b949e;
-  --text: #f0f6fc;
-  --text-dim: #c9d1d9;
-  --text-muted: #8b949e; /* 5.6:1 contrast against #161b22 (WCAG AA Compliant) */
-  --line: #30363d;
-  --glass: rgba(22, 27, 34, 0.95);
-  --glass-border: #30363d;
-  --primary: #58a6ff;
-  --btn-primary-text: #0d1117;
-  --primary-glow: rgba(0, 0, 0, 0.35);
-  --success: #238636;
-  --warning: #d29922;
-  --danger: #f85149;
-  --card-shadow: 0 1px 3px rgba(0, 0, 0, 0.3), 0 4px 12px rgba(0, 0, 0, 0.2);
-}
-
-/* Light Theme (Technical Paper & Charcoal) */
+/* 1. Light Paper (default — warm Readwise / Aeon canvas) */
 [data-theme="light"] {
-  --bg: #f6f8fa;
-  --bg-gutter: #eaeef2;
-  --surf: #ffffff;
-  --surf-raised: #f3f4f6;
-  --surf-hover: #e5e7eb;
-  --border: #d0d7de;
-  --border-strong: #57606a;
-  --text: #1f2328;
-  --text-dim: #32383f;
-  --text-muted: #57606a; /* 5.2:1 contrast against #ffffff (WCAG AA Compliant) */
-  --line: #d0d7de;
-  --glass: rgba(255, 255, 255, 0.96);
-  --glass-border: #d0d7de;
-  --primary: #0969da;
-  --btn-primary-text: #ffffff;
-  --primary-glow: rgba(0, 0, 0, 0.06);
-  --success: #1a7f37;
-  --warning: #9a6700;
-  --danger: #cf222e;
-  --card-shadow: 0 1px 3px rgba(0, 0, 0, 0.06), 0 2px 8px rgba(0, 0, 0, 0.04);
+  --bg: #FAF9F6;
+  --bg-gutter: #F7F4EC;
+  --surface: #F3EFE6;
+  --surf: #FFFFFF;
+  --surf-raised: #F7F4EC;
+  --surf-hover: #EFEAE0;
+
+  --border: #E5DFD3;
+  --border-strong: #D3CBB8;
+  --line: #EFEAE0;
+
+  --text: #292722;
+  --text-dim: #4A453E;
+  --text-muted: #6C665F;
+
+  --primary: #526B8A;
+  --primary-hover: #435974;
+  --primary-soft: rgba(82, 107, 138, 0.10);
+  --btn-primary-text: #FFFFFF;
+
+  --signal: #B33928;
+  --signal-hover: #962F21;
+  --signal-soft: rgba(179, 57, 40, 0.10);
+  --btn-signal-text: #FFFFFF;
+
+  --success: #1A7F37;
+  --success-soft: rgba(26, 127, 55, 0.10);
+  --warning: #9A6700;
+  --warning-soft: rgba(154, 103, 0, 0.10);
+  --danger: #B91C1C;
+
+  --toast-bg: #292722;
+  --toast-text: #FAF9F6;
+  --toast-muted: #CFC8BC;
+  --toast-border: #3E3A33;
+
+  --phase-1: #526B8A;
+  --phase-2: #2D6A62;
+  --phase-3: #2E6B40;
+  --phase-4: #9A6700;
+  --phase-5: #B33928;
+  --phase-6: #943448;
+  --phase-7: #6C665F;
+
+  --shadow-flat: rgba(41, 39, 34, 0.07) 0px 0px 0px 1px;
+  --overlay-shadow: rgba(41, 39, 34, 0.14) 0px 8px 24px 0px;
+}
+
+/* 2. Sepia Mode (traditional book feel) */
+[data-theme="sepia"] {
+  --bg: #F2E9D8;
+  --bg-gutter: #EFE4D1;
+  --surface: #EADEC8;
+  --surf: #F8F1E5;
+  --surf-raised: #EFE4D1;
+  --surf-hover: #E5D7BF;
+
+  --border: #E2D5BF;
+  --border-strong: #CEBEA3;
+  --line: #EAE0CE;
+
+  --text: #443A2E;
+  --text-dim: #5B4F40;
+  --text-muted: #6E5F48;
+
+  --primary: #516754;
+  --primary-hover: #425545;
+  --primary-soft: rgba(81, 103, 84, 0.12);
+  --btn-primary-text: #FFFFFF;
+
+  --signal: #9B3424;
+  --signal-hover: #812A1C;
+  --signal-soft: rgba(155, 52, 36, 0.11);
+  --btn-signal-text: #FFFFFF;
+
+  --success: #2A6F3B;
+  --success-soft: rgba(42, 111, 59, 0.11);
+  --warning: #8A5A00;
+  --warning-soft: rgba(138, 90, 0, 0.11);
+  --danger: #9B2424;
+
+  --toast-bg: #443A2E;
+  --toast-text: #F8F1E5;
+  --toast-muted: #D7CBB6;
+  --toast-border: #5E5040;
+
+  --phase-1: #516754;
+  --phase-2: #3A6A63;
+  --phase-3: #2A6F3B;
+  --phase-4: #8A5A00;
+  --phase-5: #9B3424;
+  --phase-6: #8B3444;
+  --phase-7: #6E5F48;
+
+  --shadow-flat: rgba(68, 58, 46, 0.08) 0px 0px 0px 1px;
+  --overlay-shadow: rgba(68, 58, 46, 0.16) 0px 8px 24px 0px;
+}
+
+/* 3. Night Reading Dark Mode (soft charcoal, zero harsh black) */
+[data-theme="dark"] {
+  --bg: #191B1E;
+  --bg-gutter: #2A2E35;
+  --surface: #1F2226;
+  --surf: #22252A;
+  --surf-raised: #2A2E35;
+  --surf-hover: #323740;
+
+  --border: #30343A;
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --line: #282C32;
+
+  --text: #E9E7E2;
+  --text-dim: #C2C5CC;
+  --text-muted: #9399A4;
+
+  --primary: #91A9C5;
+  --primary-hover: #A6BBD4;
+  --primary-soft: rgba(145, 169, 197, 0.14);
+  --btn-primary-text: #141619;
+
+  --signal: #E07A68;
+  --signal-hover: #E88F7F;
+  --signal-soft: rgba(224, 122, 104, 0.14);
+  --btn-signal-text: #141619;
+
+  --success: #4ADE80;
+  --success-soft: rgba(74, 222, 128, 0.12);
+  --warning: #FBBF24;
+  --warning-soft: rgba(251, 191, 36, 0.12);
+  --danger: #F87171;
+
+  --toast-bg: #141619;
+  --toast-text: #E9E7E2;
+  --toast-muted: #9399A4;
+  --toast-border: #30343A;
+
+  --phase-1: #91A9C5;
+  --phase-2: #5EEAD4;
+  --phase-3: #6EE7B7;
+  --phase-4: #FBBF24;
+  --phase-5: #E07A68;
+  --phase-6: #FDA4AF;
+  --phase-7: #9CA3AF;
+
+  --shadow-flat: rgb(48, 52, 58) 0px 0px 0px 1px inset;
+  --overlay-shadow: rgba(0, 0, 0, 0.5) 0px 8px 28px 0px;
 }
 
 *, *::before, *::after {
@@ -103,54 +194,109 @@
   padding: 0;
 }
 
+html {
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: var(--r-xs);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--border-strong);
+}
+
+::selection {
+  background: var(--primary);
+  color: var(--btn-primary-text);
+}
+
 body {
   font-family: var(--font-body);
   background: var(--bg);
   color: var(--text);
-  line-height: 1.55;
+  font-size: 14px;
+  line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   min-height: 100vh;
   overflow-x: hidden;
+  text-underline-offset: 3px;
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+}
+
+h1, h2, h3, .display-font {
+  font-family: var(--font-d);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  color: var(--text);
+}
+
+button, input, textarea {
+  font-family: inherit;
+  caret-color: var(--primary);
+}
+
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
 }
 
 /* Skip link */
 .skip-link {
   position: fixed;
-  top: 10px;
-  left: 10px;
+  top: 8px;
+  left: 8px;
   z-index: 1000;
-  background: #0369a1; /* Deep sky blue: 5.8:1 contrast with white (WCAG AA) */
-  color: #ffffff;
+  background: var(--primary);
+  color: var(--btn-primary-text);
   padding: 8px 16px;
   border-radius: var(--r-sm);
   font-weight: 600;
-  transform: translateY(-150%);
-  transition: transform 0.2s;
+  text-decoration: none;
+  transform: translateY(-160%);
+  transition: transform var(--dur-fast) var(--ease-ui);
 }
+
 .skip-link:focus {
   transform: translateY(0);
 }
 
-/* Layout Container */
-.app-container {
-  max-width: 1360px;
-  margin: 0 auto;
-  padding: 0 20px 80px;
-}
-
 /* ==========================================================================
-   TOP STICKY NAVBAR
+   TOP LINEN UTILITY BAR
    ========================================================================== */
 .top-navbar {
   position: sticky;
   top: 0;
   z-index: 50;
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  background: var(--glass);
-  border-bottom: 1px solid var(--glass-border);
-  padding: 12px 24px;
+  background: var(--surface);
+  color: var(--text);
+  border-bottom: 1px solid var(--border);
+  padding: 8px 24px;
+  min-height: 56px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -158,177 +304,145 @@ body {
 }
 
 .nav-brand {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 10px;
-  text-decoration: none;
+  gap: 8px;
+  background: none;
+  border: none;
   color: var(--text);
   cursor: pointer;
-  user-select: none;
+  padding: 4px 0;
+  text-align: left;
+  flex-shrink: 0;
+}
+
+.brand-mark {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--r-xs);
+  background: var(--signal);
+  display: inline-block;
+  flex-shrink: 0;
 }
 
 .nav-brand-title {
-  font-family: var(--font-display);
+  font-family: var(--font-d);
   font-weight: 700;
-  font-size: 16px;
+  font-size: 1.0625rem;
   letter-spacing: -0.02em;
   color: var(--text);
 }
-.nav-badge {
+
+.nav-year {
   font-family: var(--font-mono);
   font-size: 12px;
-  font-weight: 600;
-  padding: 2px 8px;
-  border-radius: var(--r-sm);
-  background: var(--surf-raised);
-  color: var(--primary);
-  border: 1px solid var(--border-strong);
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  font-weight: 500;
+  color: var(--text-muted);
 }
 
 .nav-views {
   display: flex;
   align-items: center;
   gap: 4px;
-  background: var(--surf);
-  padding: 4px;
-  border-radius: var(--r-md);
-  border: 1px solid var(--border);
 }
 
 .nav-tab {
-  padding: 7px 14px;
-  font-size: 13.5px;
+  padding: 8px 12px;
+  font-family: var(--font-ui);
+  font-size: 0.875rem;
   font-weight: 500;
   border-radius: var(--r-sm);
   background: transparent;
   color: var(--text-dim);
-  border: none;
+  border: 1px solid transparent;
   cursor: pointer;
-  transition: var(--transition);
-  display: flex;
-  align-items: center;
-  gap: 6px;
+  transition: background 0.12s ease, color 0.12s ease, border-color 0.12s ease;
   white-space: nowrap;
 }
 
 .nav-tab:hover {
   color: var(--text);
-  background: var(--surf-hover);
+  background: var(--surf);
 }
 
 .nav-tab[aria-selected="true"] {
-  background: var(--surf-raised);
+  background: var(--surf);
   color: var(--text);
+  border-color: var(--border);
   font-weight: 600;
-  box-shadow: 0 1px 4px rgba(0,0,0,0.2);
 }
 
 .nav-actions {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
 }
 
 .search-bar-wrap {
   position: relative;
-  width: 260px;
+  width: 216px;
 }
 
 .search-input {
   width: 100%;
   height: 36px;
-  padding: 0 32px 0 12px;
+  padding: 0 28px 0 12px;
   border-radius: var(--r-sm);
   background: var(--surf);
   border: 1px solid var(--border);
   color: var(--text);
-  font-size: 13px;
-  font-family: var(--font-body);
-  transition: var(--transition);
+  font-family: var(--font-ui);
+  font-size: 0.875rem;
+  transition: border-color var(--dur-fast) var(--ease-ui), width var(--dur-med) var(--ease-ui);
+}
+
+.search-input::placeholder {
+  color: var(--text-muted);
 }
 
 .search-input:focus {
   outline: none;
   border-color: var(--primary);
-  box-shadow: 0 0 0 3px var(--primary-glow);
-  width: 300px;
+  box-shadow: 0 0 0 3px var(--primary-soft);
+  width: 256px;
 }
 
 .search-shortcut {
   position: absolute;
-  right: 10px;
+  right: 8px;
   top: 50%;
   transform: translateY(-50%);
   font-family: var(--font-mono);
-  font-size: 12px;
-  padding: 2px 5px;
-  border-radius: 4px;
-  background: var(--surf-raised);
+  font-size: 11.5px;
+  padding: 1px 6px;
+  border-radius: var(--r-xs);
+  background: var(--bg-gutter);
   border: 1px solid var(--border);
   color: var(--text-muted);
   pointer-events: none;
-}
-
-
-.btn-nav-action {
-  font-family: var(--font-body);
-  font-size: 12.5px;
-  font-weight: 500;
-  color: var(--text-dim);
-  background: var(--surf-raised);
-  border: 1px solid var(--border);
-  border-radius: var(--r-sm);
-  padding: 5px 10px;
-  cursor: pointer;
-  transition: var(--transition);
-}
-
-.btn-nav-action:hover {
-  background: var(--surf-hover);
-  color: var(--text);
-  border-color: var(--border-strong);
-}
-
-.icon-btn {
-  width: 36px;
-  height: 36px;
-  border-radius: var(--r-sm);
-  background: var(--surf);
-  border: 1px solid var(--border);
-  color: var(--text-dim);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  transition: var(--transition);
-}
-
-.icon-btn:hover {
-  color: var(--text);
-  background: var(--surf-hover);
-  border-color: var(--border-strong);
 }
 
 .filter-pill {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 6px 12px;
+  height: 36px;
+  padding: 0 12px;
   border-radius: var(--r-sm);
   background: var(--surf);
   border: 1px solid var(--border);
   font-size: 12.5px;
+  font-weight: 500;
   color: var(--text-dim);
   cursor: pointer;
-  transition: var(--transition);
   user-select: none;
+  white-space: nowrap;
+  transition: color 0.12s ease, border-color 0.12s ease;
 }
 
 .filter-pill:hover {
-  background: var(--surf-hover);
   color: var(--text);
+  border-color: var(--border-strong);
 }
 
 .filter-pill input {
@@ -336,806 +450,537 @@ body {
   accent-color: var(--primary);
 }
 
-/* ==========================================================================
-   HERO & PERSONAL LEARNING DASHBOARD
-   ========================================================================== */
-.hero-dashboard {
-  margin: 32px 0 28px;
+.btn-nav-action,
+.icon-btn {
+  height: 36px;
+  border-radius: var(--r-sm);
   background: var(--surf);
   border: 1px solid var(--border);
-  border-radius: var(--r-xl);
-  padding: 32px;
-  box-shadow: var(--card-shadow);
-  position: relative;
+  color: var(--text-dim);
+  cursor: pointer;
+  transition: color 0.12s ease, background 0.12s ease, border-color 0.12s ease;
+}
+
+.btn-nav-action {
+  font-size: 12.5px;
+  font-weight: 500;
+  padding: 0 12px;
+  white-space: nowrap;
+}
+
+.icon-btn {
+  min-width: 36px;
+  padding: 0 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex-shrink: 0;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.btn-nav-action:hover,
+.icon-btn:hover {
+  color: var(--text);
+  border-color: var(--border-strong);
+  background: var(--surf-raised);
+}
+
+.font-size-group {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  background: var(--surf);
   overflow: hidden;
 }
 
-.hero-dashboard::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  right: 0;
-  width: 400px;
-  height: 100%;
-  background: var(--surf);
-  pointer-events: none;
+.font-size-btn {
+  height: 34px;
+  padding: 0 8px;
+  background: transparent;
+  border: none;
+  color: var(--text-dim);
+  font-family: var(--font-ui);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.12s ease, color 0.12s ease;
 }
 
-.hero-header-top {
+.font-size-btn:first-child {
+  border-right: 1px solid var(--border);
+}
+
+.font-size-btn:hover {
+  background: var(--surf-raised);
+  color: var(--text);
+}
+
+/* ==========================================================================
+   ROUTE PROGRESS STRIP (Signature Move: 16-Station Route Track)
+   ========================================================================== */
+.route-strip {
+  background: var(--surf);
+  border-bottom: 1px solid var(--border);
+  padding: 20px 24px 16px;
+}
+
+.route-strip-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.route-top {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 24px;
-  flex-wrap: wrap;
-  margin-bottom: 24px;
-}
-
-.hero-title-area h1 {
-  font-family: var(--font-display);
-  font-size: 30px;
-  font-weight: 700;
-  letter-spacing: -0.025em;
-  line-height: 1.25;
-  margin-bottom: 6px;
-}
-
-.hero-title-area p {
-  color: var(--text-dim);
-  font-size: 15px;
-  max-width: 650px;
-}
-
-.hero-quick-resume {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 6px;
-}
-
-.btn-resume {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  background: var(--primary);
-  color: var(--btn-primary-text);
-  border: 1px solid transparent;
-  padding: 10px 20px;
-  border-radius: var(--r-sm);
-  font-weight: 600;
-  font-size: 14px;
-  border: none;
-  cursor: pointer;
-  box-shadow: 0 4px 14px var(--primary-glow);
-  transition: transform 0.15s, box-shadow 0.15s;
-}
-
-.btn-resume:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 6px 20px var(--primary-glow);
-}
-
-/* Compact Hero Mode for Curriculum and Tracks */
-.hero-dashboard.hero-compact {
-  margin: 16px 0 16px;
-  padding: 14px 22px;
-  border-radius: var(--r-lg);
-  border-color: var(--border);
-  box-shadow: none;
-}
-
-.hero-dashboard.hero-compact::after {
-  display: none;
-}
-
-.hero-dashboard.hero-compact .hero-header-top {
-  margin-bottom: 0;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-}
-
-.hero-dashboard.hero-compact .hero-title-area {
-  display: flex;
-  align-items: center;
-  gap: 18px;
-  flex-wrap: wrap;
-}
-
-.hero-dashboard.hero-compact .hero-title-area h1 {
-  font-size: 16px;
-  margin-bottom: 0;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.hero-dashboard.hero-compact .hero-title-area p {
-  display: none;
-}
-
-.hero-dashboard.hero-compact .hero-stats-grid {
-  display: none;
-}
-
-.hero-dashboard.hero-compact .hero-quick-resume {
-  flex-direction: row;
-  align-items: center;
-  gap: 12px;
-}
-
-.hero-dashboard.hero-compact .btn-resume {
-  padding: 6px 14px;
-  font-size: 12.5px;
-  box-shadow: none;
-}
-
-.hero-dashboard.hero-compact #hero-resume-breadcrumb {
-  display: none;
-}
-
-.hero-compact-inline-stats {
-  display: none;
-}
-
-.hero-dashboard.hero-compact .hero-compact-inline-stats {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  font-family: var(--font-mono);
-  font-size: 12.5px;
-}
-
-/* Keyboard Navigation & Shortcuts (Stage 3) */
-:focus-visible {
-  outline: 2px solid var(--primary);
-  outline-offset: 2px;
-}
-
-.topic-label-item:focus-within,
-.topic-label-item.is-keyboard-focused {
-  outline: 2px solid var(--primary);
-  outline-offset: 2px;
-  background: var(--surf-hover) !important;
-}
-
-.shortcuts-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
   gap: 20px;
+  flex-wrap: wrap;
 }
 
-@media (max-width: 600px) {
-  .shortcuts-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
-.shortcut-group-title {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  font-weight: 700;
-  text-transform: uppercase;
-  color: var(--text-muted);
-  letter-spacing: 0.05em;
-  margin-bottom: 12px;
-}
-
-.shortcut-row {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 13px;
-  margin-bottom: 10px;
-  color: var(--text-dim);
-}
-
-.shortcut-kbd {
-  display: inline-block;
-  background: var(--surf);
-  border: 1px solid var(--border-strong);
-  border-radius: var(--r-sm);
-  padding: 2px 7px;
-  font-family: var(--font-mono);
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--text);
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
-}
-
-/* Undo Notification Toast (Stage 4) */
-.undo-toast {
-  position: fixed;
-  bottom: 24px;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 10001;
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  background: var(--surf-raised);
-  border: 1px solid var(--border-strong);
-  border-radius: var(--r-sm);
-  padding: 10px 22px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
-  color: var(--text);
-  font-size: 13.5px;
-  animation: slideToastUp 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-  transition: opacity 0.25s, transform 0.25s;
-}
-
-.undo-toast.fade-out {
-  opacity: 0;
-  transform: translate(-50%, 10px);
-}
-
-.undo-toast-btn {
-  background: var(--primary);
-  color: #0b0d14;
-  font-weight: 700;
-  font-size: 12.5px;
-  border: none;
-  border-radius: var(--r-sm);
-  padding: 4px 14px;
-  cursor: pointer;
-  transition: opacity 0.15s;
-}
-
-.undo-toast-btn:hover {
-  opacity: 0.9;
-}
-
-/* Milestone Celebration & Progress Mode (Stage 2) */
-.milestone-toast {
-  position: fixed;
-  bottom: 24px;
-  right: 24px;
-  z-index: 10000;
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  background: var(--surf-raised);
-  border: 1px solid var(--border-strong);
-  border-radius: var(--r-lg);
-  padding: 14px 20px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
-  color: var(--text);
-  max-width: 420px;
-  animation: slideToastUp 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-  transition: opacity 0.3s, transform 0.3s;
-}
-
-.milestone-toast.fade-out {
-  opacity: 0;
-  transform: translateY(10px);
-}
-
-@keyframes slideToastUp {
-  from { opacity: 0; transform: translateY(20px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .milestone-toast {
-    animation: none;
-    transition: none;
-  }
-}
-
-.milestone-toast-icon {
-  font-size: 24px;
-  line-height: 1;
-}
-
-.milestone-toast-content {
-  flex: 1;
+.route-title-block {
   min-width: 0;
+  flex: 1;
 }
 
-.milestone-toast-title {
-  font-family: var(--font-display);
-  font-size: 14.5px;
-  font-weight: 700;
-}
-
-.milestone-toast-sub {
-  font-size: 12.5px;
-  color: var(--text-dim);
-  margin-top: 2px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.milestone-toast-close {
-  background: none;
-  border: none;
-  color: var(--text-muted);
-  cursor: pointer;
-  padding: 4px;
-  font-size: 14px;
-  margin-left: 8px;
-}
-
-.milestone-toast-close:hover {
-  color: var(--text);
-}
-
-.toggle-mode-btn {
-  background: transparent;
-  border: 1px solid var(--border);
-  color: var(--primary);
-  font-family: var(--font-mono);
-  font-size: 12px;
-  padding: 2px 8px;
-  border-radius: var(--r-sm);
-  cursor: pointer;
-  transition: background 0.15s, border-color 0.15s;
-}
-
-.toggle-mode-btn:hover {
-  background: var(--surf-hover);
-  border-color: var(--primary);
-}
-
-.stat-pct-pill {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  font-weight: 700;
-  color: var(--primary);
-  background: var(--primary-glow);
-  padding: 2px 8px;
-  border-radius: var(--r-sm);
-  margin-left: auto;
-}
-
-.stat-prog-footer {
-  font-size: 12px;
-  color: var(--text-muted);
-  margin-top: 8px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-#milestone-confetti-canvas {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
-  pointer-events: none;
-  z-index: 9999;
-  display: none;
-}
-
-/* Companion Tiers and Categories */
-.tier-section {
-  margin-bottom: 24px;
-  background: var(--surf);
-  border: 1px solid var(--border);
-  border-radius: var(--r-xl);
-  padding: 22px;
-}
-
-.tier-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 16px;
-  padding-bottom: 12px;
-  border-bottom: 1px solid var(--line);
-}
-
-.tier-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 3px 10px;
-  border-radius: var(--r-sm);
-  font-size: 12px;
-  font-weight: 700;
-  font-family: var(--font-mono);
-  text-transform: uppercase;
-}
-
-.tier-title {
-  font-family: var(--font-display);
-  font-size: 17px;
-  font-weight: 700;
-  margin-top: 4px;
-}
-
-.tier-desc {
-  font-size: 13px;
-  color: var(--text-dim);
-  margin-top: 2px;
-}
-
-.project-card-unit {
-  background: var(--surf-raised);
-  border: 1px solid var(--border);
-  border-radius: var(--r-lg);
-  padding: 16px;
-  margin-bottom: 12px;
-}
-
-.project-card-unit:last-child {
-  margin-bottom: 0;
-}
-
-.project-unit-title {
-  font-size: 14.5px;
-  font-weight: 700;
-  color: var(--text);
-  margin-bottom: 10px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.hero-stats-grid {
-  display: grid;
-  grid-template-columns: 1.2fr 1fr 1fr 1.1fr;
-  gap: 16px;
-  margin-top: 24px;
-}
-
-.stat-card {
-  background: var(--surf-raised);
-  border: 1px solid var(--border);
-  border-radius: var(--r-lg);
-  padding: 16px 18px;
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-}
-
-.stat-label {
-  font-size: 12px;
-  font-family: var(--font-mono);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--text-muted);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 8px;
-}
-
-.stat-val-group {
-  display: flex;
-  align-items: baseline;
-  gap: 8px;
-}
-
-.stat-val-big {
-  font-family: var(--font-display);
-  font-size: 26px;
-  font-weight: 700;
-  color: var(--text);
-  line-height: 1.1;
-}
-
-.stat-val-sub {
-  font-size: 13px;
-  color: var(--text-dim);
-  font-family: var(--font-mono);
-}
-
-.stat-bar {
-  height: 6px;
-  background: var(--surf-hover);
-  border-radius: var(--r-sm);
-  margin-top: 10px;
-  overflow: hidden;
-  position: relative;
-}
-
-.stat-bar-fill {
-  height: 100%;
-  background: var(--primary);
-  border-radius: var(--r-sm);
-  transition: width 0.4s ease;
-}
-
-.next-topic-text {
-  font-size: 13.5px;
-  font-weight: 600;
-  color: var(--text);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  max-width: 100%;
-  margin: 2px 0;
-}
-
-.next-topic-breadcrumb {
-  font-size: 12px;
-  color: var(--text-muted);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-/* ==========================================================================
-   VIEW 1: INTERACTIVE 7-PHASE ROADMAP OVERVIEW
-   ========================================================================== */
-.roadmap-section {
-  margin-top: 36px;
-}
-
-.section-head {
-  margin-bottom: 24px;
-}
-
-.section-head h2 {
-  font-family: var(--font-display);
-  font-size: 22px;
+.route-title-block h1 {
+  font-family: var(--font-d);
+  font-size: clamp(1.25rem, 2.2vw, 1.55rem);
   font-weight: 700;
   letter-spacing: -0.02em;
-  margin-bottom: 4px;
+  line-height: 1.2;
+  color: var(--text);
 }
 
-.section-head p {
-  color: var(--text-dim);
-  font-size: 14.5px;
-}
-
-.phase-bands-list {
+.route-meta-line {
   display: flex;
-  flex-direction: column;
-  gap: 28px;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin-top: 8px;
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  color: var(--text-muted);
 }
 
-.phase-band {
-  display: grid;
-  grid-template-columns: 280px 1fr;
-  background: var(--surf);
-  border: 1px solid var(--border);
-  border-radius: var(--r-xl);
-  overflow: hidden;
-  box-shadow: var(--card-shadow);
-  transition: border-color 0.2s;
+.meta-sep {
+  color: var(--border-strong);
 }
 
-.phase-band:hover {
-  border-color: var(--border-strong);
-}
-
-.band-gutter {
-  background: var(--surf-raised);
-  border-right: 1px solid var(--border);
-  padding: 24px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  position: relative;
-}
-
-.band-gutter::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 4px;
-  height: 100%;
-  background: var(--p-color, var(--primary));
-}
-
-.band-chip {
+.prog-mode-btn {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  font-family: var(--font-mono);
-  font-size: 12px;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: var(--p-color, var(--primary));
-  margin-bottom: 8px;
-}
-
-.band-name {
-  font-family: var(--font-display);
-  font-size: 20px;
-  font-weight: 700;
-  line-height: 1.25;
-  margin-bottom: 6px;
-}
-
-.band-range {
-  font-family: var(--font-mono);
+  gap: 8px;
+  background: var(--surf-raised);
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  padding: 4px 10px;
+  font-family: var(--font-ui);
   font-size: 12.5px;
-  color: var(--text-dim);
-  font-weight: 500;
+  font-weight: 600;
+  color: var(--text);
+  cursor: pointer;
+  transition: border-color 0.12s ease, background 0.12s ease;
 }
 
-.band-theme {
-  font-size: 13px;
-  color: var(--text-muted);
-  margin-top: 12px;
-  line-height: 1.45;
+.prog-mode-btn:hover {
+  border-color: var(--primary);
+  background: var(--primary-soft);
 }
 
-.band-sessions {
+.prog-mode-tag {
   font-family: var(--font-mono);
   font-size: 12px;
+  color: var(--primary);
   font-weight: 600;
-  color: var(--text-dim);
+}
+
+.route-cta-area {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.btn-signal {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--signal);
+  color: var(--btn-signal-text);
+  border: none;
+  border-radius: var(--r-sm);
+  padding: 10px 16px;
+  font-family: var(--font-ui);
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.12s ease, transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.btn-signal:hover {
+  background: var(--signal-hover);
+  transform: translateY(-1px);
+}
+
+.btn-signal:active {
+  transform: scale(0.98);
+}
+
+/* 16-Station Route Track */
+.route-stops {
+  display: grid;
+  grid-template-columns: repeat(16, minmax(0, 1fr));
+  gap: 4px;
   margin-top: 16px;
 }
 
-.band-nodes-grid {
-  padding: 20px;
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-  gap: 16px;
-  align-items: stretch;
-}
-
-.level-card {
-  background: var(--surf-raised);
-  border: 1px solid var(--border);
-  border-radius: var(--r-lg);
-  padding: 16px 18px;
+.route-stop {
+  background: transparent;
+  border: none;
+  border-top: 3px solid var(--border);
+  padding: 8px 4px 4px;
+  text-align: left;
   cursor: pointer;
-  transition: var(--transition);
   position: relative;
+  border-radius: 0 0 var(--r-xs) var(--r-xs);
+  transition: background 0.12s ease;
+}
+
+.route-stop:hover {
+  background: var(--surf-raised);
+}
+
+.route-stop.is-current {
+  background: var(--primary-soft);
+}
+
+.route-stop-fill {
+  position: absolute;
+  top: -3px;
+  left: 0;
+  height: 3px;
+  background: var(--stop-color, var(--primary));
+  transition: width 0.2s var(--ease-ui);
+}
+
+.route-stop-row {
   display: flex;
-  flex-direction: column;
+  align-items: baseline;
   justify-content: space-between;
-  text-decoration: none;
-  color: inherit;
+  gap: 2px;
 }
 
-.level-card:hover {
-  transform: translateY(-2px);
-  border-color: var(--p-color, var(--primary));
-  box-shadow: 0 6px 18px rgba(0,0,0,0.25), 0 0 16px var(--p-glow, var(--primary-glow));
-}
-
-.level-card.is-completed {
-  border-color: rgba(16, 185, 129, 0.4);
-}
-
-.level-card.is-active {
-  border-color: var(--primary);
-  box-shadow: 0 0 0 1px var(--primary);
-}
-
-.level-card-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 10px;
-}
-
-.level-badge {
-  width: 28px;
-  height: 28px;
-  border-radius: var(--r-sm);
-  background: var(--surf);
-  border: 1px solid var(--border-strong);
-  color: var(--p-color, var(--text));
+.route-stop-code {
   font-family: var(--font-mono);
-  font-size: 12.5px;
-  font-weight: 700;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.level-status-pill {
-  font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 600;
-  padding: 2px 7px;
-  border-radius: var(--r-sm);
+  color: var(--text-muted);
+}
+
+.route-stop.is-current .route-stop-code,
+.route-stop.is-inprogress .route-stop-code {
+  color: var(--text);
+}
+
+.route-stop.is-completed .route-stop-code {
+  color: var(--success);
+}
+
+.route-stop-pct {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+/* Compact Mode for Curriculum & Tracks */
+.route-strip.is-compact {
+  padding: 12px 24px;
+}
+
+.route-strip.is-compact .route-title-block h1 {
+  font-size: 1.0625rem;
+}
+
+.route-strip.is-compact .route-meta-line {
+  margin-top: 4px;
+  font-size: 0.875rem;
+}
+
+.route-strip.is-compact .route-stops {
+  display: none;
+}
+
+.route-strip.is-compact .btn-signal {
+  padding: 8px 12px;
+  font-size: 0.875rem;
+}
+
+/* ==========================================================================
+   MAIN CONTAINER
+   ========================================================================== */
+.app-container {
+  max-width: 1328px;
+  margin: 0 auto;
+  padding: 24px 24px 64px;
+}
+
+.section-head {
+  margin-bottom: 20px;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.section-head h2 {
+  font-family: var(--font-d);
+  font-size: 1.375rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.section-head p {
+  font-family: var(--font-body);
+  color: var(--text-muted);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  max-width: var(--measure);
+}
+
+/* ==========================================================================
+   VIEW 1: ROUTE MAP (7-PHASE TIMETABLE PANELS)
+   ========================================================================== */
+.phase-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  align-items: start;
+}
+
+.sched-panel {
+  background: var(--surf);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  box-shadow: var(--shadow-flat);
+  overflow: hidden;
+}
+
+.sched-head {
+  background: var(--bg-gutter);
+  border-bottom: 1px solid var(--border);
+  padding: 12px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.sched-head-left {
+  min-width: 0;
+}
+
+.sched-head-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-d);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+.phase-swatch {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: var(--p-color, var(--primary));
+  flex-shrink: 0;
+}
+
+.sched-head-sub {
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  margin-top: 4px;
+  line-height: 1.45;
+}
+
+.sched-head-right {
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.sched-sessions {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--text-muted);
   text-transform: uppercase;
   letter-spacing: 0.04em;
 }
 
-.status-completed {
-  background: rgba(16, 185, 129, 0.15);
-  color: #10b981;
-  border: 1px solid rgba(16, 185, 129, 0.3);
-}
-
-.status-inprogress {
-  background: rgba(56, 189, 248, 0.15);
-  color: #38bdf8;
-  border: 1px solid rgba(56, 189, 248, 0.3);
-}
-
-.status-notstarted {
-  background: var(--surf);
-  color: var(--text-muted);
-  border: 1px solid var(--border);
-}
-
-.level-card-title {
-  font-family: var(--font-display);
-  font-size: 15px;
-  font-weight: 600;
-  line-height: 1.35;
-  margin-bottom: 12px;
-}
-
-.level-card-meta {
+.sched-ratio {
   font-family: var(--font-mono);
-  font-size: 12px;
-  color: var(--text-muted);
-  margin-bottom: 8px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text);
+  margin-top: 4px;
+}
+
+.sched-rows {
   display: flex;
+  flex-direction: column;
+}
+
+.sched-row {
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--line);
+  padding: 12px 16px;
+  display: grid;
+  grid-template-columns: 44px 1fr auto auto;
   align-items: center;
-  justify-content: space-between;
+  gap: 12px;
+  text-align: left;
+  color: inherit;
+  cursor: pointer;
+  position: relative;
+  transition: background 0.12s ease;
 }
 
-.level-mini-bar {
-  height: 4px;
-  background: var(--surf);
-  border-radius: var(--r-sm);
-  overflow: hidden;
+.sched-row:last-child {
+  border-bottom: none;
 }
 
-.level-mini-bar-fill {
-  height: 100%;
+.sched-row:hover {
+  background: var(--surf-raised);
+}
+
+.sched-row.is-active {
+  background: var(--primary-soft);
+}
+
+.sched-row-prog {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 2px;
   background: var(--p-color, var(--primary));
-  border-radius: var(--r-sm);
-  transition: width 0.3s;
+  transition: width 0.2s var(--ease-ui);
+}
+
+.sched-code {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--p-color, var(--primary));
+}
+
+.sched-title-wrap {
+  min-width: 0;
+}
+
+.sched-title {
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  color: var(--text);
+  line-height: 1.35;
+}
+
+.sched-meta {
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.sched-count {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: var(--text-dim);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.sched-status {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  text-align: right;
+  min-width: 68px;
+  letter-spacing: 0.04em;
+}
+
+.sched-status.is-done {
+  color: var(--success);
+}
+
+.sched-status.is-run {
+  color: var(--signal);
+}
+
+.sched-status.is-open {
+  color: var(--text-muted);
+  font-weight: 500;
 }
 
 /* ==========================================================================
-   VIEW 2: DETAILED CURRICULUM EXPLORER
+   VIEW 2: CURRICULUM EXPLORER (STICKY RAIL + HAIRLINE LEDGER)
    ========================================================================== */
 .curriculum-layout {
   display: grid;
   grid-template-columns: 260px 1fr;
-  gap: 28px;
+  gap: 24px;
   align-items: start;
 }
 
 .level-nav-rail {
   position: sticky;
-  top: 76px;
-  background: var(--surf);
+  top: 72px;
+  background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: var(--r-lg);
-  padding: 12px;
-  max-height: calc(100vh - 100px);
+  border-radius: var(--r-md);
+  padding: 8px;
+  max-height: calc(100vh - 96px);
   overflow-y: auto;
-  box-shadow: var(--card-shadow);
 }
 
 .level-nav-item {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 8px;
   width: 100%;
-  padding: 8px 10px;
+  padding: 8px 12px;
   border-radius: var(--r-sm);
   background: transparent;
-  border: none;
+  border: 1px solid transparent;
   color: var(--text-dim);
+  font-family: var(--font-ui);
   font-size: 13px;
   font-weight: 500;
   cursor: pointer;
   text-align: left;
-  transition: var(--transition);
+  transition: background 0.12s ease, color 0.12s ease, border-color 0.12s ease;
   margin-bottom: 2px;
 }
 
 .level-nav-item:hover {
-  background: var(--surf-raised);
+  background: var(--surf);
   color: var(--text);
 }
 
 .level-nav-item.is-selected {
-  background: var(--surf-raised);
-  color: var(--text);
+  background: var(--surf);
+  border-color: var(--border);
+  color: var(--primary);
   font-weight: 600;
-  border-left: 3px solid var(--primary);
 }
 
 .level-nav-left {
@@ -1148,9 +993,9 @@ body {
 .level-nav-num {
   font-family: var(--font-mono);
   font-size: 12px;
-  font-weight: 700;
-  color: var(--text-muted);
-  width: 18px;
+  font-weight: 600;
+  width: 28px;
+  flex-shrink: 0;
 }
 
 .level-nav-title {
@@ -1163,93 +1008,107 @@ body {
   font-family: var(--font-mono);
   font-size: 12px;
   color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.level-nav-item.is-selected .level-nav-pct {
+  color: var(--primary);
+  font-weight: 600;
 }
 
 .curriculum-main {
   min-width: 0;
 }
 
-.level-hero-banner {
+.level-header-sheet {
   background: var(--surf);
   border: 1px solid var(--border);
-  border-radius: var(--r-xl);
-  padding: 24px 28px;
-  margin-bottom: 24px;
+  border-radius: var(--r-md);
+  box-shadow: var(--shadow-flat);
+  padding: 20px 24px;
+  margin-bottom: 16px;
 }
 
-.level-hero-top {
+.level-header-top {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
   gap: 16px;
-  margin-bottom: 12px;
   flex-wrap: wrap;
 }
 
-.level-hero-eyebrow {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: var(--primary);
+.level-header-title {
+  font-family: var(--font-d);
+  font-size: 1.375rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.level-header-sub {
+  margin-top: 4px;
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  color: var(--text-muted);
+}
+
+.level-header-controls {
   display: flex;
   align-items: center;
   gap: 8px;
 }
 
-.level-hero-title {
-  font-family: var(--font-display);
-  font-size: 24px;
-  font-weight: 700;
-  margin-bottom: 8px;
-}
-
-.level-hero-desc {
-  color: var(--text-dim);
-  font-size: 14.5px;
-  line-height: 1.5;
-  margin-bottom: 16px;
-}
-
-.level-hero-progress-row {
+.level-header-bar-row {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 16px;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.stat-bar {
+  height: 6px;
+  background: var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+  flex: 1;
+}
+
+.stat-bar-fill {
+  height: 100%;
+  background: var(--primary);
+  transition: width 0.3s ease;
 }
 
 /* Module Accordions */
 .modules-container {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 12px;
 }
 
 details.module-card {
   background: var(--surf);
   border: 1px solid var(--border);
-  border-radius: var(--r-lg);
+  border-radius: var(--r-md);
+  box-shadow: var(--shadow-flat);
   overflow: hidden;
-  transition: border-color 0.2s, box-shadow 0.2s;
+  transition: border-color 0.12s ease;
+}
+
+details.module-card:hover {
+  border-color: var(--border-strong);
 }
 
 details.module-card[open] {
   border-color: var(--border-strong);
-  box-shadow: var(--card-shadow);
 }
 
 details.module-card.is-capstone {
-  border-color: rgba(245, 158, 11, 0.4);
-  background: var(--surf);
-}
-
-details.module-card.is-capstone summary {
-  border-left: 3px solid #f59e0b;
+  border-color: var(--warning);
 }
 
 summary.module-summary {
-  padding: 14px 18px;
+  padding: 12px 16px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1257,6 +1116,12 @@ summary.module-summary {
   user-select: none;
   list-style: none;
   gap: 12px;
+  background: var(--surf);
+}
+
+details.module-card[open] > summary.module-summary {
+  background: var(--bg-gutter);
+  border-bottom: 1px solid var(--border);
 }
 
 summary.module-summary::-webkit-details-marker {
@@ -1272,22 +1137,26 @@ summary.module-summary::-webkit-details-marker {
 
 .mod-id-tag {
   font-family: var(--font-mono);
-  font-size: 12px;
-  font-weight: 700;
+  font-size: 11.5px;
+  font-weight: 600;
   color: var(--primary);
-  background: var(--surf-raised);
-  padding: 2px 7px;
-  border-radius: 4px;
-  border: 1px solid var(--border);
+  background: var(--primary-soft);
+  padding: 2px 8px;
+  border-radius: var(--r-xs);
   white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.mod-id-tag.is-capstone {
+  color: var(--warning);
+  background: var(--warning-soft);
 }
 
 .mod-name-title {
-  font-family: var(--font-display);
-  font-size: 15px;
+  font-family: var(--font-ui);
+  font-size: 0.9375rem;
   font-weight: 600;
   color: var(--text);
-  white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
@@ -1296,16 +1165,13 @@ summary.module-summary::-webkit-details-marker {
   display: flex;
   align-items: center;
   gap: 12px;
+  flex-shrink: 0;
 }
 
-.mod-sess-count {
+.mod-sess-meta {
   font-family: var(--font-mono);
   font-size: 12px;
   color: var(--text-muted);
-  background: var(--surf-raised);
-  padding: 3px 8px;
-  border-radius: var(--r-sm);
-  white-space: nowrap;
 }
 
 .mod-progress-tag {
@@ -1315,69 +1181,77 @@ summary.module-summary::-webkit-details-marker {
   font-weight: 600;
 }
 
-.mod-chevron {
-  display: inline-block;
-  width: 0;
-  height: 0;
-  border-left: 4px solid transparent;
-  border-right: 4px solid transparent;
-  border-top: 5px solid var(--text-muted);
-  transition: transform 0.2s ease;
+.mod-progress-tag.is-done {
+  color: var(--success);
 }
 
-details[open] summary .mod-chevron {
+.mod-chevron {
+  color: var(--text-muted);
+  transition: transform 0.14s var(--ease-ui);
+  flex-shrink: 0;
+}
+
+details[open] > summary .mod-chevron {
   transform: rotate(180deg);
 }
 
 .module-body {
-  padding: 16px 20px 20px;
-  border-top: 1px solid var(--line);
-  background: var(--bg-gutter);
+  background: var(--surf);
 }
 
+/* Hairline-ruled Editorial Topic Rows */
 .mod-topics-list {
   display: flex;
   flex-direction: column;
-  gap: 8px;
 }
 
 .topic-label-item {
   display: flex;
   align-items: flex-start;
   gap: 12px;
-  padding: 9px 12px;
-  border-radius: var(--r-md);
-  background: var(--surf);
-  border: 1px solid var(--border);
+  padding: 12px 20px;
+  border-bottom: 1px solid var(--line);
+  background: transparent;
   cursor: pointer;
-  transition: var(--transition);
+  transition: background 0.12s ease;
   user-select: none;
+}
+
+.topic-label-item:last-child {
+  border-bottom: none;
 }
 
 .topic-label-item:hover {
   background: var(--surf-raised);
-  border-color: var(--border-strong);
 }
 
 .topic-label-item.done {
-  opacity: 0.65;
   background: transparent;
+}
+
+.topic-label-item.is-keyboard-focused,
+.topic-label-item:focus-within {
+  background: var(--primary-soft);
 }
 
 .topic-label-item input[type="checkbox"] {
   appearance: none;
   -webkit-appearance: none;
-  width: 17px;
-  height: 17px;
-  border-radius: 4px;
-  border: 1.5px solid var(--text-muted);
+  width: 16px;
+  height: 16px;
+  border-radius: var(--r-xs);
+  border: 1.5px solid var(--border-strong);
   background: var(--surf);
   cursor: pointer;
-  margin-top: 3px;
+  margin-top: 6px;
   flex-shrink: 0;
   display: grid;
   place-content: center;
-  transition: var(--transition);
+  transition: background 0.12s ease, border-color 0.12s ease;
+}
+
+.topic-label-item input[type="checkbox"]:hover {
+  border-color: var(--primary);
 }
 
 .topic-label-item input[type="checkbox"]:checked {
@@ -1389,20 +1263,18 @@ details[open] summary .mod-chevron {
   content: '';
   width: 9px;
   height: 5px;
-  border-left: 2px solid #fff;
-  border-bottom: 2px solid #fff;
+  border-left: 2px solid var(--btn-primary-text);
+  border-bottom: 2px solid var(--btn-primary-text);
   transform: rotate(-45deg) translate(1px, -1px);
 }
 
 .topic-text-content {
-  font-size: 13.5px;
-  line-height: 1.5;
-  color: var(--text);
-}
-
-.topic-label-item.done .topic-text-content {
-  text-decoration: line-through;
-  color: var(--text-muted);
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: var(--line-body);
+  color: var(--text-dim);
+  max-width: var(--measure);
+  text-wrap: pretty;
 }
 
 .topic-lead-bold {
@@ -1410,40 +1282,70 @@ details[open] summary .mod-chevron {
   color: var(--text);
 }
 
-.mod-outcome-box {
-  margin-top: 14px;
-  padding: 12px 14px;
-  border-radius: var(--r-md);
-  background: rgba(16, 185, 129, 0.08);
-  border: 1px solid rgba(16, 185, 129, 0.2);
-  color: #10b981;
-  font-size: 13px;
-  display: flex;
-  align-items: flex-start;
-  gap: 8px;
+.topic-label-item.done .topic-text-content,
+.topic-label-item.done .topic-lead-bold {
+  color: var(--text-muted);
+  text-decoration: line-through;
+}
+
+.hidden-topics-note {
+  padding: 12px 20px;
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--line);
 }
 
 .mod-actions-row {
-  margin-top: 14px;
+  padding: 12px 20px;
+  background: var(--surf-raised);
+  border-top: 1px solid var(--line);
   display: flex;
-  justify-content: flex-end;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.mod-actions-hint {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-muted);
 }
 
 .btn-secondary {
-  padding: 5px 12px;
-  font-size: 12px;
-  font-weight: 500;
+  padding: 6px 12px;
+  font-family: var(--font-ui);
+  font-size: 12.5px;
+  font-weight: 600;
   border-radius: var(--r-sm);
-  background: var(--surf-raised);
+  background: var(--surf);
   border: 1px solid var(--border);
   color: var(--text-dim);
   cursor: pointer;
-  transition: var(--transition);
+  transition: color 0.12s ease, border-color 0.12s ease, background 0.12s ease;
 }
 
 .btn-secondary:hover {
   color: var(--text);
   border-color: var(--border-strong);
+  background: var(--surf-hover);
+}
+
+.btn-primary {
+  padding: 8px 16px;
+  font-family: var(--font-ui);
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: var(--r-sm);
+  background: var(--primary);
+  border: 1px solid var(--primary);
+  color: var(--btn-primary-text);
+  cursor: pointer;
+  transition: background 0.12s ease;
+}
+
+.btn-primary:hover {
+  background: var(--primary-hover);
 }
 
 /* ==========================================================================
@@ -1451,130 +1353,210 @@ details[open] summary .mod-chevron {
    ========================================================================== */
 .tracks-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 18px;
-  margin-bottom: 32px;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 12px;
+  margin-bottom: 24px;
 }
 
 .track-card {
   background: var(--surf);
   border: 1px solid var(--border);
-  border-radius: var(--r-xl);
-  padding: 24px;
+  border-radius: var(--r-md);
+  box-shadow: var(--shadow-flat);
+  padding: 16px 20px;
   cursor: pointer;
-  transition: var(--transition);
+  transition: border-color 0.12s ease, background 0.12s ease;
   text-align: left;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  gap: 12px;
+  color: inherit;
 }
 
 .track-card:hover {
-  transform: translateY(-2px);
-  border-color: var(--primary);
-  box-shadow: var(--card-shadow);
+  border-color: var(--border-strong);
+  background: var(--surf-raised);
 }
 
 .track-card.is-active {
   border-color: var(--primary);
-  box-shadow: 0 0 0 1px var(--primary);
+  background: var(--primary-soft);
 }
 
 .track-card-head {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  margin-bottom: 8px;
+  gap: 8px;
+  margin-bottom: 6px;
 }
 
 .track-card-title {
-  font-family: var(--font-display);
-  font-size: 17px;
+  font-family: var(--font-d);
+  font-size: 1.0625rem;
   font-weight: 700;
 }
 
 .track-card-desc {
-  font-size: 13px;
-  color: var(--text-dim);
-  line-height: 1.45;
-  margin-bottom: 16px;
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  color: var(--text-muted);
+  line-height: 1.48;
+}
+
+.track-stage-block {
+  margin-top: 20px;
+  background: var(--surf);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  box-shadow: var(--shadow-flat);
+  overflow: hidden;
+}
+
+.track-stage-head {
+  background: var(--bg-gutter);
+  border-bottom: 1px solid var(--border);
+  padding: 16px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.track-stage-title {
+  font-family: var(--font-d);
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.track-stage-body {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
 }
 
 /* ==========================================================================
-   VIEW 4: COMPANION & CAREER PREP (100 DAYS, PROJECTS, INTERVIEW)
+   VIEW 4: COMPANION & CAREER PREP (100 DAYS, PROJECTS, INTERVIEWS)
    ========================================================================== */
 .companion-subnav {
   display: flex;
   gap: 8px;
-  margin-bottom: 24px;
-  border-bottom: 1px solid var(--line);
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--border);
   padding-bottom: 12px;
+  flex-wrap: wrap;
 }
 
 .subnav-btn {
   padding: 8px 16px;
   font-size: 13.5px;
-  font-weight: 500;
+  font-weight: 600;
   border-radius: var(--r-sm);
   background: var(--surf);
   border: 1px solid var(--border);
   color: var(--text-dim);
   cursor: pointer;
-  transition: var(--transition);
+  transition: background 0.12s ease, color 0.12s ease, border-color 0.12s ease;
 }
 
 .subnav-btn:hover {
   color: var(--text);
-  background: var(--surf-raised);
+  border-color: var(--border-strong);
 }
 
 .subnav-btn[aria-selected="true"] {
   background: var(--primary);
-  color: #fff;
+  color: var(--btn-primary-text);
   border-color: var(--primary);
-  font-weight: 600;
 }
 
-.projects-cards-list {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
-  gap: 20px;
+.companion-summary-bar {
+  margin-bottom: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  background: var(--surf);
+  padding: 16px 20px;
+  border-radius: var(--r-md);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-flat);
 }
 
-.project-box {
+.companion-summary-bar h3 {
+  font-size: 1.125rem;
+}
+
+.companion-summary-bar p {
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.tier-section {
+  margin-bottom: 20px;
   background: var(--surf);
   border: 1px solid var(--border);
-  border-radius: var(--r-xl);
-  padding: 22px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
+  border-radius: var(--r-md);
+  box-shadow: var(--shadow-flat);
+  overflow: hidden;
 }
 
-.project-box-head {
+.tier-header {
+  background: var(--bg-gutter);
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border);
   display: flex;
-  align-items: center;
   justify-content: space-between;
-  gap: 8px;
-  margin-bottom: 10px;
+  align-items: flex-start;
+  gap: 16px;
 }
 
-.project-diff-badge {
+.tier-badge {
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 600;
-  padding: 2px 8px;
-  border-radius: var(--r-sm);
-  background: rgba(13, 148, 136, 0.12);
-  color: #0d9488;
-  border: 1px solid rgba(13, 148, 136, 0.25);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
 }
 
-.project-box-title {
-  font-family: var(--font-display);
-  font-size: 16.5px;
+.tier-title {
+  font-family: var(--font-d);
+  font-size: 1.0625rem;
   font-weight: 700;
-  margin-bottom: 8px;
+  margin-top: 4px;
+}
+
+.tier-desc {
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+  max-width: var(--measure);
+}
+
+.project-card-unit {
+  border-bottom: 1px solid var(--border);
+}
+
+.project-card-unit:last-child {
+  border-bottom: none;
+}
+
+.project-unit-title {
+  padding: 12px 20px;
+  background: var(--surf-raised);
+  border-bottom: 1px solid var(--line);
+  font-family: var(--font-ui);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
 }
 
 /* ==========================================================================
@@ -1583,27 +1565,31 @@ details[open] summary .mod-chevron {
 .search-results-panel {
   background: var(--surf);
   border: 1px solid var(--border);
-  border-radius: var(--r-xl);
-  padding: 24px;
+  border-radius: var(--r-md);
+  box-shadow: var(--shadow-flat);
+  overflow: hidden;
 }
 
 .search-results-count {
+  background: var(--bg-gutter);
+  border-bottom: 1px solid var(--border);
+  padding: 12px 20px;
   font-family: var(--font-mono);
-  font-size: 13px;
+  font-size: 12.5px;
   color: var(--text-muted);
-  margin-bottom: 16px;
 }
 
 .search-row-item {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  padding: 12px 14px;
-  border-radius: var(--r-md);
   border-bottom: 1px solid var(--line);
 }
 
+.search-row-item:last-child {
+  border-bottom: none;
+}
+
 .search-crumb-btn {
+  display: block;
+  width: 100%;
   background: none;
   border: none;
   color: var(--primary);
@@ -1611,7 +1597,7 @@ details[open] summary .mod-chevron {
   font-family: var(--font-mono);
   cursor: pointer;
   text-align: left;
-  padding: 0;
+  padding: 12px 20px 2px;
 }
 
 .search-crumb-btn:hover {
@@ -1619,39 +1605,76 @@ details[open] summary .mod-chevron {
 }
 
 /* ==========================================================================
-   VIEW 6: DASHBOARD MATRIX
+   VIEW 6: MATRIX
    ========================================================================== */
 .dashboard-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
   gap: 16px;
 }
 
 .dash-stage-card {
   background: var(--surf);
   border: 1px solid var(--border);
-  border-radius: var(--r-lg);
-  padding: 18px;
+  border-radius: var(--r-md);
+  box-shadow: var(--shadow-flat);
+  overflow: hidden;
   cursor: pointer;
-  transition: var(--transition);
+  transition: border-color 0.12s ease;
   text-align: left;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  color: inherit;
 }
 
 .dash-stage-card:hover {
   border-color: var(--primary);
-  transform: translateY(-2px);
 }
 
-/* Modal Styles */
+.dash-stage-head {
+  background: var(--bg-gutter);
+  border-bottom: 1px solid var(--border);
+  padding: 12px 16px;
+  width: 100%;
+}
+
+.dash-stage-head h4 {
+  font-family: var(--font-d);
+  font-size: 1.0625rem;
+  font-weight: 700;
+}
+
+.dash-stage-body {
+  padding: 12px 16px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.dash-subj-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+  color: var(--text-dim);
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--line);
+}
+
+.dash-subj-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+/* ==========================================================================
+   MODALS & TRANSIENT TOASTS
+   ========================================================================== */
 .modal-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.7);
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
+  background: rgba(20, 18, 15, 0.55);
   z-index: 1000;
   display: none;
   align-items: center;
@@ -1663,18 +1686,36 @@ details[open] summary .mod-chevron {
   display: flex !important;
 }
 
-.modal-backdrop[hidden] {
-  display: none !important;
-}
-
-.modal-box {
+.modal-box,
+.modal-card {
   background: var(--surf);
   border: 1px solid var(--border-strong);
-  border-radius: var(--r-xl);
-  padding: 28px;
-  max-width: 600px;
+  border-radius: var(--r-md);
+  padding: 24px;
+  max-width: 580px;
   width: 100%;
-  box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+  box-shadow: var(--overlay-shadow);
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 16px;
+}
+
+.modal-header h3 {
+  font-family: var(--font-d);
+  font-size: 1.0625rem;
+  font-weight: 700;
+}
+
+.modal-footer {
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  margin-top: 16px;
 }
 
 .modal-textarea {
@@ -1682,57 +1723,166 @@ details[open] summary .mod-chevron {
   min-height: 180px;
   background: var(--bg);
   border: 1px solid var(--border);
-  border-radius: var(--r-md);
+  border-radius: var(--r-sm);
   color: var(--text);
   font-family: var(--font-mono);
   font-size: 12.5px;
   padding: 12px;
-  margin: 14px 0;
+  margin: 12px 0;
 }
 
 .modal-btns {
   display: flex;
   justify-content: flex-end;
-  gap: 10px;
+  gap: 8px;
 }
 
-/* Stage 5 Polish: Refined micro-interactions & borders */
-.nav-tab {
-  transition: color 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+.shortcuts-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
 }
 
-.level-card {
-  transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.18s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.18s ease;
+.shortcut-group-title {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  letter-spacing: 0.05em;
+  margin-bottom: 12px;
 }
 
-.level-card:hover {
-  transform: translateY(-2px);
-  border-color: var(--border-strong);
+.shortcut-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  margin-bottom: 8px;
+  color: var(--text-dim);
 }
 
-.topic-label-item {
-  transition: background 0.12s ease, border-color 0.12s ease;
+.shortcut-kbd {
+  display: inline-block;
+  background: var(--bg-gutter);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-xs);
+  padding: 2px 6px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text);
 }
 
-.module-card {
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+.undo-toast,
+.milestone-toast {
+  position: fixed;
+  bottom: 20px;
+  z-index: 10001;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--toast-bg);
+  color: var(--toast-text);
+  border: 1px solid var(--toast-border);
+  border-radius: var(--r-sm);
+  padding: 12px 16px;
+  box-shadow: var(--overlay-shadow);
+  font-size: 13.5px;
+  transition: opacity 0.2s, transform 0.2s;
 }
 
-.module-card:hover {
-  border-color: var(--border-strong);
+.undo-toast {
+  left: 50%;
+  transform: translateX(-50%);
 }
 
-/* Responsive Breakpoints */
-@media (max-width: 980px) {
-  .hero-stats-grid {
-    grid-template-columns: 1fr 1fr;
+.undo-toast.fade-out {
+  opacity: 0;
+  transform: translate(-50%, 8px);
+}
+
+.milestone-toast {
+  right: 20px;
+  max-width: 380px;
+}
+
+.milestone-toast.fade-out {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+.undo-toast-btn {
+  background: var(--signal);
+  color: #FFFFFF;
+  font-weight: 600;
+  font-size: 12px;
+  border: none;
+  border-radius: var(--r-xs);
+  padding: 4px 12px;
+  cursor: pointer;
+}
+
+.milestone-toast-close {
+  background: none;
+  border: none;
+  color: var(--toast-muted);
+  cursor: pointer;
+  font-size: 12px;
+  padding: 4px;
+}
+
+.milestone-toast-close:hover {
+  color: var(--toast-text);
+}
+
+.milestone-toast-title {
+  font-weight: 600;
+  font-size: 13.5px;
+}
+
+.milestone-toast-sub {
+  font-size: 12.5px;
+  color: var(--toast-muted);
+}
+
+.site-footer {
+  margin-top: 48px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================================== */
+@media (max-width: 1080px) {
+  .top-navbar {
+    padding: 8px 16px;
+    flex-wrap: wrap;
   }
-  .phase-band {
+  .nav-views {
+    order: 3;
+    width: 100%;
+    overflow-x: auto;
+    padding-top: 4px;
+    border-top: 1px solid var(--border);
+  }
+  .route-stops {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    row-gap: 8px;
+  }
+}
+
+@media (max-width: 960px) {
+  .phase-grid {
     grid-template-columns: 1fr;
-  }
-  .band-gutter {
-    border-right: none;
-    border-bottom: 1px solid var(--border);
   }
   .curriculum-layout {
     grid-template-columns: 1fr;
@@ -1742,7 +1892,7 @@ details[open] summary .mod-chevron {
     max-height: none;
     display: flex;
     overflow-x: auto;
-    gap: 6px;
+    gap: 4px;
   }
   .level-nav-item {
     flex: 0 0 auto;
@@ -1751,29 +1901,44 @@ details[open] summary .mod-chevron {
 }
 
 @media (max-width: 640px) {
-  .top-navbar {
-    padding: 10px 14px;
-    flex-wrap: wrap;
+  .app-container {
+    padding: 16px 12px 64px;
+  }
+  .route-strip,
+  .route-strip.is-compact {
+    padding: 16px 12px;
   }
   .search-bar-wrap {
-    order: 3;
     width: 100%;
   }
-  .hero-stats-grid {
+  .search-input:focus {
+    width: 100%;
+  }
+  .nav-actions {
+    flex-wrap: wrap;
+    width: 100%;
+  }
+  .route-stops {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .sched-row {
+    grid-template-columns: 40px 1fr auto;
+  }
+  .sched-status {
+    display: none;
+  }
+  .shortcuts-grid {
     grid-template-columns: 1fr;
   }
-  .hero-dashboard {
-    padding: 20px;
-  }
-  .band-nodes-grid {
-    grid-template-columns: 1fr;
+  button, .nav-tab, .filter-pill {
+    min-height: 44px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
-    transition: none !important;
     animation: none !important;
+    transition-duration: 0.01ms !important;
   }
 }
 </style>
@@ -1781,227 +1946,185 @@ details[open] summary .mod-chevron {
 <body>
 <a class="skip-link" href="#main-content">Skip to content</a>
 
-<!-- Top Sticky Navbar -->
 <header class="top-navbar">
-  <div class="nav-brand" onclick="switchView('roadmap')" role="button" tabindex="0" aria-label="Roadmap Home">
-    <span class="nav-brand-title">AI Engineering Roadmap</span>
-    <span class="nav-badge">2026 Master Tracker</span>
-  </div>
+  <button class="nav-brand" type="button" onclick="switchView('roadmap')" aria-label="AI Engineering Study Hub Home">
+    <span class="brand-mark" aria-hidden="true"></span>
+    <span class="nav-brand-title">AI Engineering Study Hub</span>
+    <span class="nav-year">2026</span>
+  </button>
 
   <nav class="nav-views" role="tablist" aria-label="Views">
-    <button class="nav-tab" role="tab" id="tab-btn-roadmap" aria-selected="true" onclick="switchView('roadmap')">Roadmap</button>
+    <button class="nav-tab" role="tab" id="tab-btn-roadmap" aria-selected="true" onclick="switchView('roadmap')">Route Map</button>
     <button class="nav-tab" role="tab" id="tab-btn-curriculum" aria-selected="false" onclick="switchView('curriculum')">Curriculum</button>
     <button class="nav-tab" role="tab" id="tab-btn-tracks" aria-selected="false" onclick="switchView('tracks')">Tracks</button>
-    <button class="nav-tab" role="tab" id="tab-btn-companion" aria-selected="false" onclick="switchView('companion')">100 Days & Projects</button>
-    <button class="nav-tab" role="tab" id="tab-btn-dashboard" aria-selected="false" onclick="switchView('dashboard')">Dashboard</button>
+    <button class="nav-tab" role="tab" id="tab-btn-companion" aria-selected="false" onclick="switchView('companion')">100 Days &amp; Projects</button>
+    <button class="nav-tab" role="tab" id="tab-btn-dashboard" aria-selected="false" onclick="switchView('dashboard')">Matrix</button>
   </nav>
 
   <div class="nav-actions">
     <div class="search-bar-wrap">
-      <input type="search" id="global-search-input" class="search-input" placeholder="Search 3,336 topics..." aria-label="Search all topics">
-      <span class="search-shortcut">/</span>
+      <input type="search" id="global-search-input" class="search-input" placeholder="Search 3,336 topics" aria-label="Search all topics">
+      <span class="search-shortcut" aria-hidden="true">/</span>
     </div>
 
-    <label class="filter-pill" title="Toggle completed topics">
+    <label class="filter-pill" title="Hide completed topics (h)">
       <input type="checkbox" id="toggle-hide-done">
       <span id="hide-done-label">Hide Done</span>
     </label>
 
-    <button class="icon-btn" id="theme-toggle-btn" title="Toggle theme (Dark / Light)" aria-label="Toggle theme">
-      <svg id="theme-sun-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+    <div class="font-size-group" role="group" aria-label="Reading text size">
+      <button class="font-size-btn" type="button" onclick="adjustFontSize(-1)" title="Smaller reading text" aria-label="Decrease reading text size">A&minus;</button>
+      <button class="font-size-btn" type="button" onclick="adjustFontSize(1)" title="Larger reading text" aria-label="Increase reading text size">A+</button>
+    </div>
+
+    <button class="icon-btn" id="theme-toggle-btn" type="button" title="Cycle theme: Light / Sepia / Dark (t)" aria-label="Cycle theme">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
     </button>
 
-    <button class="btn-nav-action" id="open-shortcuts-btn" type="button" title="Keyboard Shortcuts (?)">Shortcuts</button>
-    <button class="btn-nav-action" id="open-import-btn" type="button" title="Import / Export Data">Data</button>
+    <button class="btn-nav-action" id="open-shortcuts-btn" type="button" title="Keyboard Shortcuts (?)">Keys</button>
+    <button class="btn-nav-action" id="open-import-btn" type="button" title="Import or Export JSON Backup">Backup</button>
   </div>
 </header>
 
-<div class="app-container" id="main-content">
-  <!-- Hero & Personal Learning Dashboard -->
-  <section class="hero-dashboard">
-    <div class="hero-header-top">
-      <div class="hero-title-area">
-        <h1>AI Engineering Roadmap</h1>
-        <p>From software foundations to building, evaluating, securing, and shipping production AI systems.</p>
-        <div class="hero-compact-inline-stats" id="hero-compact-inline-stats">
-          <span id="compact-level-pill" class="level-status-pill status-inprogress">Level 0</span>
-          <span id="compact-progress-text">0 / 0 (0%)</span>
-          <div class="stat-bar" style="width:120px;margin:0"><div class="stat-bar-fill" id="compact-bar-fill" style="width:0%"></div></div>
+<section class="route-strip" id="route-strip" aria-label="Active study status">
+  <div class="route-strip-inner">
+    <div class="route-top">
+      <div class="route-title-block">
+        <h1 id="route-headline">Route L00 &rarr; L15 &middot; Level 0: Software Engineering Fundamentals</h1>
+        <div class="route-meta-line">
+          <button class="prog-mode-btn tabular" id="toggle-prog-mode-btn" type="button" onclick="toggleProgressMode()" title="Switch between active level and global total">
+            <span id="hero-prog-label">Level 0</span>
+            <span class="mono" id="hero-done-count">0 / 0</span>
+            <span class="prog-mode-tag" id="hero-pct-text">0%</span>
+          </button>
+          <span class="meta-sep" aria-hidden="true">&middot;</span>
+          <span class="tabular" id="route-xp-line">0 XP &middot; Rank 1 &middot; 0d streak</span>
+          <span class="meta-sep" aria-hidden="true">&middot;</span>
+          <span id="route-next-line">Up next: M0.1</span>
         </div>
       </div>
-      <div class="hero-quick-resume" id="hero-resume-box">
-        <button class="btn-resume" id="hero-resume-btn" type="button"><span id="hero-resume-label">Resume Learning</span></button>
-        <span class="next-topic-breadcrumb" id="hero-resume-breadcrumb"></span>
-      </div>
-    </div>
-
-    <!-- 4 Stats Cards -->
-    <div class="hero-stats-grid">
-      <!-- 1. Overall Progress -->
-      <div class="stat-card" id="hero-progress-card">
-        <div class="stat-label">
-          <span id="hero-prog-label">Active Level Progress</span>
-          <button class="toggle-mode-btn" id="toggle-prog-mode-btn" type="button" onclick="toggleProgressMode()" title="Toggle between Active Level and Global totals">View Global</button>
-        </div>
-        <div class="stat-val-group">
-          <span class="stat-val-big" id="hero-done-count">0</span>
-          <span class="stat-val-sub" id="hero-total-count">/ 0 topics</span>
-          <span class="stat-pct-pill" id="hero-pct-text">0%</span>
-        </div>
-        <div class="stat-bar"><div class="stat-bar-fill" id="hero-bar-fill" style="width:0%"></div></div>
-        <div class="stat-prog-footer" id="hero-prog-footer">Level 0: Software Engineering Fundamentals</div>
-      </div>
-
-      <!-- 2. Active Level -->
-      <div class="stat-card">
-        <div class="stat-label">
-          <span>Current Focus</span>
-          <span id="hero-phase-badge" class="nav-badge" style="color:var(--primary)">Phase 1</span>
-        </div>
-        <div class="stat-val-group">
-          <span class="stat-val-big" style="font-size:20px" id="hero-active-level">Level 0</span>
-        </div>
-        <span class="next-topic-breadcrumb" id="hero-active-level-title">Software Engineering</span>
-      </div>
-
-      <!-- 3. XP & Streak -->
-      <div class="stat-card">
-        <div class="stat-label">
-          <span>Experience & Streak</span>
-          <span id="hero-streak-badge">Streak: 0 Days</span>
-        </div>
-        <div class="stat-val-group">
-          <span class="stat-val-big" id="hero-xp-val">0</span>
-          <span class="stat-val-sub" id="hero-rank-sub">XP · Lvl 1</span>
-        </div>
-        <div class="stat-bar"><div class="stat-bar-fill" id="hero-xp-bar" style="width:0%"></div></div>
-      </div>
-
-      <!-- 4. Up Next -->
-      <div class="stat-card">
-        <div class="stat-label">
-          <span>Next Objective</span>
-          <span id="hero-next-level-tag">Topic</span>
-        </div>
-        <div class="next-topic-text" id="hero-next-topic-title">Ready to begin</div>
-        <div class="next-topic-breadcrumb" id="hero-next-topic-sec">Click resume to begin Level 0</div>
+      <div class="route-cta-area">
+        <button class="btn-signal" id="hero-resume-btn" type="button">
+          <span id="hero-resume-label">Next Stop: Level 0</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
       </div>
     </div>
-  </section>
+    <div class="route-stops" id="route-stops-track" role="navigation" aria-label="Levels 0 through 15"></div>
+  </div>
+</section>
 
-  <!-- VIEW 1: INTERACTIVE 7-PHASE ROADMAP OVERVIEW -->
-  <section id="view-roadmap" class="roadmap-section">
+<main class="app-container" id="main-content">
+  <!-- VIEW 1: ROUTE MAP -->
+  <section id="view-roadmap">
     <div class="section-head">
-      <h2>Interactive Roadmap Overview</h2>
-      <p>Sixteen sequential levels grouped into seven production engineering phases. Click any level to explore modules.</p>
+      <h2>Schedule by Phase</h2>
+      <p>Sixteen sequential levels across seven engineering phases. Select any row to open its modules.</p>
     </div>
-    <div class="phase-bands-list" id="phase-bands-container"></div>
+    <div class="phase-grid" id="phase-bands-container"></div>
   </section>
 
-  <!-- VIEW 2: DETAILED CURRICULUM EXPLORER -->
-  <section id="view-curriculum" class="roadmap-section" hidden>
+  <!-- VIEW 2: CURRICULUM EXPLORER -->
+  <section id="view-curriculum" hidden>
     <div class="curriculum-layout">
-      <!-- Sticky Level Rail -->
-      <aside class="level-nav-rail" id="curriculum-level-rail"></aside>
-      <!-- Main Content Area -->
+      <aside class="level-nav-rail" id="curriculum-level-rail" aria-label="Level index"></aside>
       <div class="curriculum-main" id="curriculum-main-content"></div>
     </div>
   </section>
 
   <!-- VIEW 3: TRACKS & SPECIALIZATIONS -->
-  <section id="view-tracks" class="roadmap-section" hidden>
+  <section id="view-tracks" hidden>
     <div class="section-head">
-      <h2>Specialization & Foundational Learning Tracks</h2>
-      <p>Step 1 covers common foundations. Step 2 lets you dive into specific production career profiles.</p>
+      <h2>Foundations &amp; Specialization Tracks</h2>
+      <p>Core math, Python, SQL, ML, and deep learning foundations alongside specialized engineering tracks.</p>
     </div>
     <div class="tracks-grid" id="tracks-cards-container"></div>
     <div id="tracks-detail-container"></div>
   </section>
 
   <!-- VIEW 4: COMPANION & CAREER PREP -->
-  <section id="view-companion" class="roadmap-section" hidden>
+  <section id="view-companion" hidden>
     <div class="section-head">
-      <h2>Accelerated Roadmap, Projects & Interview Prep</h2>
-      <p>Complementary career acceleration resources from the 2026 AI Engineering program.</p>
+      <h2>100-Day Track, Portfolio Projects &amp; Interview Bank</h2>
+      <p>Accelerated daily study units, 12 production project rubrics, and 100 technical questions.</p>
     </div>
-    <div class="companion-subnav">
-      <button class="subnav-btn" id="comp-subnav-100" aria-selected="true" onclick="switchCompanionSubTab('100days')">100-Day Fast Track (86 Units)</button>
-      <button class="subnav-btn" id="comp-subnav-proj" aria-selected="false" onclick="switchCompanionSubTab('projects')">12 Portfolio Projects</button>
-      <button class="subnav-btn" id="comp-subnav-int" aria-selected="false" onclick="switchCompanionSubTab('interviews')">100 Technical Interview Questions</button>
+    <div class="companion-subnav" role="tablist" aria-label="Companion sections">
+      <button class="subnav-btn" role="tab" id="comp-subnav-100" aria-selected="true" onclick="switchCompanionSubTab('100days')">100-Day Fast Track (86 Units)</button>
+      <button class="subnav-btn" role="tab" id="comp-subnav-proj" aria-selected="false" onclick="switchCompanionSubTab('projects')">12 Portfolio Projects</button>
+      <button class="subnav-btn" role="tab" id="comp-subnav-int" aria-selected="false" onclick="switchCompanionSubTab('interviews')">100 Interview Questions</button>
     </div>
     <div id="companion-main-content"></div>
   </section>
 
   <!-- VIEW 5: SEARCH RESULTS -->
-  <section id="view-search" class="roadmap-section" hidden>
+  <section id="view-search" hidden>
     <div class="search-results-panel">
-      <div class="search-results-count" id="search-results-count">Type to search topics across all levels...</div>
+      <div class="search-results-count" id="search-results-count">Type to search across all 3,336 topics.</div>
       <div id="search-results-list"></div>
     </div>
   </section>
 
-  <!-- VIEW 6: HIGH-LEVEL DASHBOARD MATRIX -->
-  <section id="view-dashboard" class="roadmap-section" hidden>
+  <!-- VIEW 6: MATRIX -->
+  <section id="view-dashboard" hidden>
     <div class="section-head">
-      <h2>Curriculum Matrix & Progress Breakdown</h2>
-      <p>Detailed breakdown across all stages, subjects, and completion metrics.</p>
+      <h2>Curriculum Matrix</h2>
+      <p>Completion breakdown across every curriculum stage and subject.</p>
     </div>
     <div class="dashboard-grid" id="dashboard-matrix-container"></div>
   </section>
 
-  <footer style="margin-top:60px;padding-top:24px;border-top:1px solid var(--line);font-size:12.5px;color:var(--text-muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px">
-    <div>AI Engineering Roadmap 2026 · Master Tracker. All progress is persisted locally in your browser.</div>
-    <div>16 Levels · 165 Modules · 286 Sessions · 3,336 Comprehensive Topics</div>
+  <footer class="site-footer">
+    <div>AI Engineering Timetable 2026 &middot; Progress stored locally in this browser.</div>
+    <div class="mono">16 Levels &middot; 165 Modules &middot; 286 Sessions &middot; 3,336 Topics</div>
   </footer>
-</div>
+</main>
 
-<!-- Import / Export Modal -->
+<!-- Keyboard Shortcuts Modal -->
 <div id="shortcuts-modal" class="modal-backdrop" hidden style="display:none" role="dialog" aria-modal="true" aria-labelledby="shortcuts-modal-title">
-  <div class="modal-card" style="max-width:560px">
+  <div class="modal-card">
     <div class="modal-header">
-      <h3 id="shortcuts-modal-title" style="margin:0;font-family:var(--font-display);font-size:18px">Keyboard Shortcuts</h3>
-      <button class="btn-secondary" id="close-shortcuts-modal-x" type="button" aria-label="Close shortcuts modal" style="padding:4px 10px;font-size:12px">Close</button>
+      <h3 id="shortcuts-modal-title" style="font-size:18px;font-weight:800">Keyboard Shortcuts</h3>
+      <button class="btn-secondary" id="close-shortcuts-modal-x" type="button" aria-label="Close shortcuts dialog">Close</button>
     </div>
-    <div class="modal-body" style="padding:18px 24px">
-      <div class="shortcuts-grid">
-        <div class="shortcut-group">
-          <div class="shortcut-group-title">Study & Topics</div>
-          <div class="shortcut-row"><span class="shortcut-kbd">j</span> / <span class="shortcut-kbd">↓</span> <span>Next topic in list</span></div>
-          <div class="shortcut-row"><span class="shortcut-kbd">k</span> / <span class="shortcut-kbd">↑</span> <span>Previous topic in list</span></div>
-          <div class="shortcut-row"><span class="shortcut-kbd">Space</span> / <span class="shortcut-kbd">x</span> <span>Toggle completion checkmark</span></div>
-          <div class="shortcut-row"><span class="shortcut-kbd">Enter</span> <span>Expand / collapse active module</span></div>
-          <div class="shortcut-row"><span class="shortcut-kbd">[</span> / <span class="shortcut-kbd">]</span> <span>Jump to previous / next level</span></div>
-        </div>
-        <div class="shortcut-group">
-          <div class="shortcut-group-title">Views & Controls</div>
-          <div class="shortcut-row"><span class="shortcut-kbd">1</span> – <span class="shortcut-kbd">5</span> <span>Switch tabs (Roadmap, Curriculum...)</span></div>
-          <div class="shortcut-row"><span class="shortcut-kbd">/</span> or <span class="shortcut-kbd">Ctrl+K</span> <span>Focus global search</span></div>
-          <div class="shortcut-row"><span class="shortcut-kbd">t</span> <span>Toggle theme (Dark / Light)</span></div>
-          <div class="shortcut-row"><span class="shortcut-kbd">h</span> <span>Toggle Hide Done topics</span></div>
-          <div class="shortcut-row"><span class="shortcut-kbd">?</span> <span>Open / close this cheatsheet</span></div>
-          <div class="shortcut-row"><span class="shortcut-kbd">Esc</span> <span>Close dialogs / blur search</span></div>
-        </div>
+    <div class="shortcuts-grid">
+      <div>
+        <div class="shortcut-group-title">Study &amp; Topics</div>
+        <div class="shortcut-row"><span class="shortcut-kbd">j</span> / <span class="shortcut-kbd">&darr;</span> <span>Next topic</span></div>
+        <div class="shortcut-row"><span class="shortcut-kbd">k</span> / <span class="shortcut-kbd">&uarr;</span> <span>Previous topic</span></div>
+        <div class="shortcut-row"><span class="shortcut-kbd">Space</span> / <span class="shortcut-kbd">x</span> <span>Toggle checkmark</span></div>
+        <div class="shortcut-row"><span class="shortcut-kbd">Enter</span> <span>Toggle active module</span></div>
+        <div class="shortcut-row"><span class="shortcut-kbd">[</span> / <span class="shortcut-kbd">]</span> <span>Previous / next level</span></div>
+      </div>
+      <div>
+        <div class="shortcut-group-title">Views &amp; Controls</div>
+        <div class="shortcut-row"><span class="shortcut-kbd">1</span>&ndash;<span class="shortcut-kbd">5</span> <span>Switch views</span></div>
+        <div class="shortcut-row"><span class="shortcut-kbd">/</span> or <span class="shortcut-kbd">Ctrl+K</span> <span>Focus search</span></div>
+        <div class="shortcut-row"><span class="shortcut-kbd">t</span> <span>Switch light / dark</span></div>
+        <div class="shortcut-row"><span class="shortcut-kbd">h</span> <span>Toggle Hide Done</span></div>
+        <div class="shortcut-row"><span class="shortcut-kbd">?</span> <span>Toggle this reference</span></div>
+        <div class="shortcut-row"><span class="shortcut-kbd">Esc</span> <span>Close dialog / blur search</span></div>
       </div>
     </div>
     <div class="modal-footer" style="display:flex;justify-content:flex-end">
-      <button class="btn-secondary" id="close-shortcuts-btn" type="button">Close</button>
+      <button class="btn-secondary" id="close-shortcuts-btn" type="button">Done</button>
     </div>
   </div>
 </div>
 
-<div id="import-modal" class="modal-backdrop" hidden style="display:none" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+<!-- Backup / Restore Modal -->
+<div id="import-modal" class="modal-backdrop" hidden style="display:none" role="dialog" aria-modal="true" aria-labelledby="modal-head-title">
   <div class="modal-box">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
-      <h3 id="modal-head-title" style="font-family:var(--font-display);font-size:18px;margin:0">Import / Export Progress</h3>
-      <button class="btn-secondary" id="modal-x-close-btn" aria-label="Close dialog" type="button" style="padding:4px 10px;font-size:12px">Close</button>
+    <div class="modal-header">
+      <h3 id="modal-head-title" style="font-size:18px;font-weight:800">Backup &amp; Restore Progress</h3>
+      <button class="btn-secondary" id="modal-x-close-btn" aria-label="Close backup dialog" type="button">Close</button>
     </div>
-    <p style="font-size:13px;color:var(--text-dim);margin-bottom:12px">Backup your learning progress or paste a JSON export to restore it.</p>
-    <textarea id="import-textarea" class="modal-textarea" placeholder="Paste progress JSON here..."></textarea>
+    <p style="font-size:13px;color:var(--text-muted)">Copy your local progress JSON to back it up, or paste an exported snapshot to restore.</p>
+    <textarea id="import-textarea" class="modal-textarea" placeholder="Paste exported JSON here..."></textarea>
     <div id="modal-feedback-msg" style="margin-bottom:12px;font-size:12.5px;display:none"></div>
     <div class="modal-btns">
       <button class="btn-secondary" id="export-progress-btn" type="button">Copy Backup JSON</button>
-      <button class="btn-secondary" id="confirm-import-btn" type="button" style="background:var(--primary);color:var(--btn-primary-text);font-weight:600">Import</button>
-      <button class="btn-secondary" id="close-modal-btn" type="button">Close</button>
+      <button class="btn-primary" id="confirm-import-btn" type="button">Restore JSON</button>
+      <button class="btn-secondary" id="close-modal-btn" type="button">Cancel</button>
     </div>
   </div>
 </div>
@@ -2368,7 +2491,6 @@ const TRACKS = [
   { id: 'ai1', label: 'AI Engineer v1 (Legacy Reference)', stages: ['ai-eng-track'], desc: 'The earlier 2024/2025 AI Engineer roadmap curriculum. Retained as reference only (excluded from active core percentage).' }
 ];
 
-// Phase definitions with Earth & Mineral palette (Strictly No Purple / Violet / Fuchsia / Icons)
 const PHASES = [
   {
     id: "foundations",
@@ -2376,11 +2498,9 @@ const PHASES = [
     name: "Foundations",
     levels: [0, 1, 2, 3],
     range: "Levels 0–3",
-    theme: "software, LLM 101, orchestration, prompting",
+    theme: "Software engineering, LLM inference mechanics, provider SDKs, prompting",
     sessions: "67 sessions",
-    color: "#2563eb",
-    glow: "rgba(37, 99, 235, 0.1)",
-    icon: ""
+    color: "var(--phase-1)"
   },
   {
     id: "retrieval",
@@ -2388,23 +2508,19 @@ const PHASES = [
     name: "Retrieval",
     levels: [4],
     range: "Level 4",
-    theme: "embeddings, vector search, hybrid retrieval, advanced RAG",
+    theme: "Embeddings, vector indexing, hybrid BM25 + RRF, production RAG",
     sessions: "27 sessions",
-    color: "#0d9488",
-    glow: "rgba(13, 148, 136, 0.1)",
-    icon: ""
+    color: "var(--phase-2)"
   },
   {
     id: "agentic",
     num: 3,
-    name: "Agentic",
+    name: "Agentic Systems",
     levels: [5, 6],
     range: "Levels 5–6",
-    theme: "AI agents, LangGraph, tool use, context engineering",
+    theme: "Tool-using agents, LangGraph state machines, memory & context",
     sessions: "35 sessions",
-    color: "#16a34a",
-    glow: "rgba(22, 163, 74, 0.1)",
-    icon: ""
+    color: "var(--phase-3)"
   },
   {
     id: "eval-trust",
@@ -2412,11 +2528,9 @@ const PHASES = [
     name: "Evaluation & Trust",
     levels: [7, 8],
     range: "Levels 7–8",
-    theme: "LLM evaluations, red-teaming, prompt injection, AI security",
+    theme: "LLM evaluation harnesses, red-teaming, injection defense, security",
     sessions: "32 sessions",
-    color: "#d97706",
-    glow: "rgba(217, 119, 6, 0.1)",
-    icon: ""
+    color: "var(--phase-4)"
   },
   {
     id: "production",
@@ -2424,11 +2538,9 @@ const PHASES = [
     name: "Production",
     levels: [9, 10, 11],
     range: "Levels 9–11",
-    theme: "system design, LLMOps, CI/CD, managed cloud platforms",
+    theme: "System architecture, LLMOps observability, CI/CD, managed cloud",
     sessions: "57 sessions",
-    color: "#ea580c",
-    glow: "rgba(234, 88, 12, 0.1)",
-    icon: ""
+    color: "var(--phase-5)"
   },
   {
     id: "frontier-proof",
@@ -2436,11 +2548,9 @@ const PHASES = [
     name: "Frontier & Proof",
     levels: [12, 13, 14],
     range: "Levels 12–14",
-    theme: "multimodal 101, fine-tuning, LoRA, production portfolio builds",
+    theme: "Multimodal pipelines, LoRA fine-tuning, shipped portfolio builds",
     sessions: "52 sessions",
-    color: "#dc2626",
-    glow: "rgba(220, 38, 38, 0.1)",
-    icon: ""
+    color: "var(--phase-6)"
   },
   {
     id: "interview",
@@ -2448,11 +2558,9 @@ const PHASES = [
     name: "Interview Prep",
     levels: [15],
     range: "Level 15",
-    theme: "system scenarios, failure debugging, mock GenAI interview loop",
+    theme: "System scenarios, failure debugging, mock GenAI engineering loop",
     sessions: "16 sessions",
-    color: "#475569",
-    glow: "rgba(71, 85, 105, 0.1)",
-    icon: ""
+    color: "var(--phase-7)"
   }
 ];
 
@@ -2614,7 +2722,8 @@ function saveXP() {
 
 function setTopic(id, on) {
   allChecked[id] = on;
-  document.querySelectorAll(`input[data-tid="${esc(id)}"]`).forEach(i => {
+  const sel = (window.CSS && CSS.escape) ? `input[data-tid="${CSS.escape(id)}"]` : `input[data-tid="${esc(id)}"]`;
+  document.querySelectorAll(sel).forEach(i => {
     i.checked = on;
     const itemLabel = i.closest('.topic-label-item');
     if (itemLabel) itemLabel.classList.toggle('done', on);
@@ -2635,10 +2744,10 @@ function toggleTopic(id, stageId) {
       lastActive = today;
     }
 
-    // Milestone Celebration Check (Stage 2)
+    // Milestone notification (Level completion or real Capstone module)
     if (item) {
       const secP = prog('sec', item.sec.id);
-      const isCapstone = item.sec.title.includes('') || item.sec.title.toLowerCase().includes('capstone');
+      const isCapstone = item.sec.title.toLowerCase().includes('capstone') || item.sec.title.includes('⭐');
       if (isCapstone && secP.total > 0 && secP.done === secP.total) {
         triggerMilestoneCelebration('capstone', item.sec.title);
       }
@@ -2655,14 +2764,14 @@ function toggleTopic(id, stageId) {
   refresh();
 }
 
-// 5-Second Undo Toast Manager (Stage 4)
+// 5-Second Undo Toast Manager
 function showUndoToast(msg, onUndo) {
   const toast = $('undo-toast');
   if (!toast) return;
   toast.innerHTML = `
     <span class="undo-toast-msg">${esc(msg)}</span>
     <button class="undo-toast-btn" id="undo-action-btn" type="button">Undo</button>
-    <button class="milestone-toast-close" id="undo-toast-close" type="button" aria-label="Close notification">Close</button>
+    <button class="milestone-toast-close" id="undo-toast-close" type="button" aria-label="Dismiss notification">Dismiss</button>
   `;
   toast.hidden = false;
   toast.classList.remove('fade-out');
@@ -2683,7 +2792,7 @@ function hideUndoToast() {
   const toast = $('undo-toast');
   if (toast) {
     toast.classList.add('fade-out');
-    setTimeout(() => { if (toast) toast.hidden = true; }, 300);
+    setTimeout(() => { if (toast) toast.hidden = true; }, 240);
   }
 }
 
@@ -2696,27 +2805,37 @@ function markAllInterviewCategory(secId, startIdx, endIdx, checkState) {
   const catTopics = sec.topics.slice(startIdx, endIdx);
 
   const prevStates = {};
+  let delta = 0;
   catTopics.forEach(t => {
     const id = tid(sec.id, t);
     prevStates[id] = !!allChecked[id];
     if (checkState) {
       allChecked[id] = true;
+      if (!prevStates[id]) delta += XP_PER_TOPIC;
     } else {
       delete allChecked[id];
+      if (prevStates[id]) delta -= XP_PER_TOPIC;
     }
   });
+  xp = Math.max(0, xp + delta);
   saveStage('ai-v2-companion');
-  recalcXP();
+  saveXP();
   render();
 
   showUndoToast(checkState ? 'Marked category done' : 'Unmarked category', () => {
+    let undoDelta = 0;
     catTopics.forEach(t => {
       const id = tid(sec.id, t);
-      if (prevStates[id]) allChecked[id] = true;
+      const cur = !!allChecked[id];
+      const target = prevStates[id];
+      if (target) allChecked[id] = true;
       else delete allChecked[id];
+      if (target && !cur) undoDelta += XP_PER_TOPIC;
+      if (!target && cur) undoDelta -= XP_PER_TOPIC;
     });
+    xp = Math.max(0, xp + undoDelta);
     saveStage('ai-v2-companion');
-    recalcXP();
+    saveXP();
     render();
   });
 }
@@ -2769,6 +2888,44 @@ function lastTopic() {
   return lastDone && allChecked[lastDone] ? searchIndex.find(i => i.id === lastDone) : null;
 }
 
+function formatTopicHtml(t) {
+  const s = String(t);
+  const idx = s.indexOf(': ');
+  if (idx > 0 && idx <= 64 && !/^https?:/i.test(s.slice(0, idx + 1))) {
+    return `<span class="topic-lead-bold">${esc(s.slice(0, idx + 1))}</span>${esc(s.slice(idx + 1))}`;
+  }
+  return esc(s);
+}
+
+function parseModuleTitle(title, isCapstone) {
+  const raw = String(title).trim();
+  let code = isCapstone ? 'CAPSTONE' : 'MODULE';
+  let name = raw;
+  let sess = '';
+
+  const mPrefix = raw.match(/^\[([^\]]+)\]\s*(.+)$/);
+  if (mPrefix) {
+    code = mPrefix[1].trim();
+    name = mPrefix[2].trim();
+  }
+  const mSess = name.match(/\s*\(([^)]*sess[^)]*|—\s*sess)\)\s*$/i);
+  if (mSess) {
+    sess = mSess[1].replace(/—/g, '').trim();
+    name = name.slice(0, mSess.index).trim();
+  }
+  return { code, name, sess };
+}
+
+function renderTopicRow(id, stageId, contentHtml) {
+  const isChecked = !!allChecked[id];
+  return `
+    <label class="topic-label-item ${isChecked ? 'done' : ''}">
+      <input type="checkbox" ${isChecked ? 'checked' : ''} data-tid="${esc(id)}" data-stage="${esc(stageId)}">
+      <span class="topic-text-content">${contentHtml}</span>
+    </label>
+  `;
+}
+
 // ==========================================================================
 // VIEW SWITCHING & NAVIGATION
 // ==========================================================================
@@ -2780,87 +2937,31 @@ function toggleProgressMode() {
 }
 
 function triggerMilestoneCelebration(type, title) {
-  const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  
-  // Show milestone toast
   const toast = $('milestone-toast');
-  if (toast) {
-    const isLevel = (type === 'level');
-    toast.innerHTML = `
-      
-      <div class="milestone-toast-content">
-        <div class="milestone-toast-title">${isLevel ? 'Level Completed' : 'Capstone Milestone Reached'}</div>
-        <div class="milestone-toast-sub">${esc(title)} · Progress logged</div>
-      </div>
-      <button class="milestone-toast-close" onclick="$('milestone-toast').hidden=true" type="button" aria-label="Close notification">Close</button>
-    `;
-    toast.hidden = false;
-    toast.classList.remove('fade-out');
-    clearTimeout(window._milestoneToastTimer);
-    window._milestoneToastTimer = setTimeout(() => {
-      if (toast) {
-        toast.classList.add('fade-out');
-        setTimeout(() => { if (toast) toast.hidden = true; }, 400);
-      }
-    }, 4500);
-  }
-
-  // Restrained confetti only if motion not reduced
-  if (!prefersReduced) {
-    const canvas = $('milestone-confetti-canvas');
-    if (!canvas || !canvas.getContext) return;
-    const ctx = canvas.getContext('2d');
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
-    canvas.style.display = 'block';
-
-    const particles = [];
-    const colors = ['#2563eb', '#0d9488', '#16a34a', '#d97706', '#ea580c', '#dc2626'];
-    for (let i = 0; i < 48; i++) {
-      particles.push({
-        x: canvas.width * 0.5 + (Math.random() - 0.5) * 200,
-        y: canvas.height * 0.4,
-        vx: (Math.random() - 0.5) * 10,
-        vy: -Math.random() * 8 - 4,
-        size: Math.random() * 6 + 4,
-        color: colors[Math.floor(Math.random() * colors.length)],
-        rotation: Math.random() * 360,
-        rotSpeed: (Math.random() - 0.5) * 8
-      });
+  if (!toast) return;
+  const isLevel = (type === 'level');
+  toast.innerHTML = `
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--success)" stroke-width="2.4" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+    <div class="milestone-toast-content">
+      <div class="milestone-toast-title">${isLevel ? 'Level Completed' : 'Capstone Completed'}</div>
+      <div class="milestone-toast-sub">${esc(title)}</div>
+    </div>
+    <button class="milestone-toast-close" onclick="$('milestone-toast').hidden=true" type="button" aria-label="Dismiss notification">Dismiss</button>
+  `;
+  toast.hidden = false;
+  toast.classList.remove('fade-out');
+  clearTimeout(window._milestoneToastTimer);
+  window._milestoneToastTimer = setTimeout(() => {
+    if (toast) {
+      toast.classList.add('fade-out');
+      setTimeout(() => { if (toast) toast.hidden = true; }, 250);
     }
-
-    let start = performance.now();
-    function animateConfetti(now) {
-      const elapsed = now - start;
-      if (elapsed > 2200) {
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        canvas.style.display = 'none';
-        return;
-      }
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      const fadeProgress = elapsed > 1500 ? 1 - (elapsed - 1500) / 700 : 1;
-
-      particles.forEach(p => {
-        p.x += p.vx;
-        p.y += p.vy;
-        p.vy += 0.35;
-        p.rotation += p.rotSpeed;
-        ctx.save();
-        ctx.globalAlpha = Math.max(0, fadeProgress);
-        ctx.translate(p.x, p.y);
-        ctx.rotate((p.rotation * Math.PI) / 180);
-        ctx.fillStyle = p.color;
-        ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
-        ctx.restore();
-      });
-      requestAnimationFrame(animateConfetti);
-    }
-    requestAnimationFrame(animateConfetti);
-  }
+  }, 4500);
 }
 
 function switchView(viewName) {
   currentView = viewName;
+  activeKeyboardTopicIndex = -1;
   ['roadmap', 'curriculum', 'tracks', 'companion', 'search', 'dashboard'].forEach(v => {
     const el = $('view-' + v);
     if (el) el.hidden = (v !== viewName);
@@ -2868,14 +2969,9 @@ function switchView(viewName) {
     if (tabBtn) tabBtn.setAttribute('aria-selected', v === viewName ? 'true' : 'false');
   });
 
-  // Stage 1: Compact hero only in Curriculum and Tracks views
-  const heroEl = document.querySelector('.hero-dashboard');
-  if (heroEl) {
-    if (viewName === 'curriculum' || viewName === 'tracks') {
-      heroEl.classList.add('hero-compact');
-    } else {
-      heroEl.classList.remove('hero-compact');
-    }
+  const stripEl = $('route-strip');
+  if (stripEl) {
+    stripEl.classList.toggle('is-compact', viewName === 'curriculum' || viewName === 'tracks');
   }
 
   window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -2905,6 +3001,10 @@ function navigateToModule(stageId, subjId, secId) {
         secEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
       }
     });
+  } else if (stageId === 'ai-v2-companion') {
+    companionSubTab = (subjId === 'v2x-projects') ? 'projects' : (subjId === 'v2x-interviews') ? 'interviews' : '100days';
+    switchView('companion');
+    switchCompanionSubTab(companionSubTab);
   } else {
     currentTrackId = (stageId === 'ai-eng-track') ? 'ai1' : (stageId === 'mle-track') ? 'ml' : (stageId === 'research-track') ? 'rs' : 'common';
     switchView('tracks');
@@ -2926,6 +3026,17 @@ function switchCompanionSubTab(tabName) {
   renderCompanionContent();
 }
 
+function toggleAllModulesInActiveLevel(expand) {
+  const v2Stage = dataset.find(s => s.id === 'ai-v2');
+  const activeSubj = v2Stage?.subjects[activeLevelIndex];
+  if (!activeSubj) return;
+  activeSubj.sections.forEach(sec => {
+    if (expand) openModules.add(sec.id);
+    else openModules.delete(sec.id);
+  });
+  renderCurriculum();
+}
+
 // ==========================================================================
 // RENDERERS
 // ==========================================================================
@@ -2936,7 +3047,6 @@ function renderHero() {
   const globalDone = pi.filter(i => allChecked[i.id]).length;
   const globalPct = globalTotal ? Math.round(globalDone / globalTotal * 100) : 0;
 
-  // Find active level
   const v2Stage = dataset.find(s => s.id === 'ai-v2');
   let currentActiveLvl = 0;
   if (v2Stage) {
@@ -2949,138 +3059,133 @@ function renderHero() {
     }
   }
 
-  const activePhase = PHASES.find(ph => ph.levels.includes(currentActiveLvl)) || PHASES[0];
   const activeSubj = v2Stage?.subjects[currentActiveLvl];
   const lvlProg = activeSubj ? prog('subj', activeSubj.id) : { done: 0, total: 0, pct: 0 };
   const cleanLvlTitle = activeSubj ? activeSubj.subject.replace(/^Level\s*\d+:\s*/i, '') : 'Foundations';
 
-  // Render Card 1 based on progressMode (level vs global)
+  const displaySubj = (currentView === 'curriculum' && v2Stage?.subjects[activeLevelIndex]) ? v2Stage.subjects[activeLevelIndex] : activeSubj;
+  const displayIdx = (currentView === 'curriculum') ? activeLevelIndex : currentActiveLvl;
+  const displayTitle = displaySubj ? displaySubj.subject.replace(/^Level\s*\d+:\s*/i, '') : cleanLvlTitle;
+  const displayCode = `L${String(displayIdx).padStart(2, '0')}`;
+
+  if ($('route-headline')) {
+    $('route-headline').textContent = `Route L00 → L15 · ${displayCode}: ${displayTitle}`;
+  }
+
   if (progressMode === 'level') {
-    if ($('hero-prog-label')) $('hero-prog-label').textContent = 'Active Level Progress';
-    if ($('toggle-prog-mode-btn')) $('toggle-prog-mode-btn').textContent = 'View Global';
-    $('hero-done-count').textContent = lvlProg.done;
-    $('hero-total-count').textContent = `/ ${lvlProg.total} topics`;
-    $('hero-pct-text').textContent = `${lvlProg.pct}%`;
-    $('hero-bar-fill').style.width = `${lvlProg.pct}%`;
-    $('hero-bar-fill').style.background = activePhase.color;
-    if ($('hero-prog-footer')) $('hero-prog-footer').textContent = `Level ${currentActiveLvl}: ${cleanLvlTitle}`;
+    if ($('hero-prog-label')) $('hero-prog-label').textContent = `Level ${currentActiveLvl}`;
+    if ($('hero-done-count')) $('hero-done-count').textContent = `${lvlProg.done} / ${lvlProg.total}`;
+    if ($('hero-pct-text')) $('hero-pct-text').textContent = `${lvlProg.pct}%`;
   } else {
-    if ($('hero-prog-label')) $('hero-prog-label').textContent = 'Global Progress';
-    if ($('toggle-prog-mode-btn')) $('toggle-prog-mode-btn').textContent = 'Focus Level';
-    $('hero-done-count').textContent = globalDone;
-    $('hero-total-count').textContent = `/ ${globalTotal} topics`;
-    $('hero-pct-text').textContent = `${globalPct}%`;
-    $('hero-bar-fill').style.width = `${globalPct}%`;
-    $('hero-bar-fill').style.background = 'var(--primary)';
-    if ($('hero-prog-footer')) $('hero-prog-footer').textContent = 'All 16 Levels + Foundations & Tracks';
+    if ($('hero-prog-label')) $('hero-prog-label').textContent = 'All Tracks';
+    if ($('hero-done-count')) $('hero-done-count').textContent = `${globalDone} / ${globalTotal}`;
+    if ($('hero-pct-text')) $('hero-pct-text').textContent = `${globalPct}%`;
   }
 
-  // XP & Rank
-  const lvl = Math.floor(xp / XP_PER_LEVEL) + 1;
-  const xpInLvl = xp % XP_PER_LEVEL;
-  const lp = Math.round(xpInLvl / XP_PER_LEVEL * 100);
-  $('hero-xp-val').textContent = xp;
-  $('hero-rank-sub').textContent = `XP · Level ${lvl}`;
-  $('hero-xp-bar').style.width = `${lp}%`;
-  $('hero-streak-badge').textContent = `Streak: ${streak} Days`;
-
-  $('hero-active-level').textContent = `Level ${currentActiveLvl}`;
-  $('hero-active-level').style.color = activePhase.color;
-  $('hero-phase-badge').textContent = `Phase ${activePhase.num}: ${activePhase.name}`;
-  $('hero-phase-badge').style.color = activePhase.color;
-  $('hero-active-level-title').textContent = cleanLvlTitle;
-
-  // Compact hero inline stats
-  const compactLvl = $('compact-level-pill');
-  if (compactLvl) {
-    compactLvl.textContent = `L${currentActiveLvl}: ${cleanLvlTitle}`;
-    compactLvl.style.borderColor = activePhase.color;
-    compactLvl.style.color = activePhase.color;
-  }
-  const compactText = $('compact-progress-text');
-  if (compactText) {
-    compactText.textContent = (progressMode === 'level')
-      ? `${lvlProg.done} / ${lvlProg.total} (${lvlProg.pct}%)`
-      : `${globalDone} / ${globalTotal} (${globalPct}%)`;
-  }
-  const compactFill = $('compact-bar-fill');
-  if (compactFill) {
-    compactFill.style.width = (progressMode === 'level') ? `${lvlProg.pct}%` : `${globalPct}%`;
-    if (progressMode === 'level') compactFill.style.background = activePhase.color;
+  const rankLvl = Math.floor(xp / XP_PER_LEVEL) + 1;
+  if ($('route-xp-line')) {
+    $('route-xp-line').textContent = `${xp} XP · Rank ${rankLvl} · ${streak}d streak`;
   }
 
-  // Next objective
   const nx = nextTopic();
   if (nx) {
-    $('hero-next-topic-title').textContent = nx.topic;
-    $('hero-next-topic-sec').textContent = `${nx.stage.label} · ${nx.subj.subject} · ${nx.sec.title}`;
-    $('hero-resume-label').textContent = `Resume Level ${currentActiveLvl}`;
-    $('hero-resume-breadcrumb').textContent = `Up next: ${nx.topic.slice(0, 45)}...`;
+    const parsedMod = parseModuleTitle(nx.sec.title, false);
+    const shortTopic = nx.topic.length > 58 ? nx.topic.slice(0, 58) + '…' : nx.topic;
+    if ($('route-next-line')) $('route-next-line').textContent = `Up next: ${parsedMod.code} — ${shortTopic}`;
+    if ($('hero-resume-label')) $('hero-resume-label').textContent = `Next Stop: ${parsedMod.code === 'MODULE' ? 'Level ' + currentActiveLvl : parsedMod.code}`;
     $('hero-resume-btn').onclick = () => navigateToModule(nx.stage.id, nx.subj.id, nx.sec.id);
   } else {
-    $('hero-next-topic-title').textContent = 'All topics completed!';
-    $('hero-next-topic-sec').textContent = 'Congratulations on mastering the AI Roadmap!';
-    $('hero-resume-label').textContent = 'Curriculum Complete';
-    $('hero-resume-breadcrumb').textContent = '100% finished';
+    if ($('route-next-line')) $('route-next-line').textContent = 'All curriculum topics completed';
+    if ($('hero-resume-label')) $('hero-resume-label').textContent = 'Route Complete';
+  }
+
+  // Render 16-station route progress strip
+  const stopsEl = $('route-stops-track');
+  if (stopsEl && v2Stage) {
+    stopsEl.innerHTML = v2Stage.subjects.map((s, idx) => {
+      const p = prog('subj', s.id);
+      const phase = PHASES.find(ph => ph.levels.includes(idx)) || PHASES[0];
+      const isComplete = p.total > 0 && p.done === p.total;
+      const isInProg = p.done > 0 && p.done < p.total;
+      const isCurrent = idx === (currentView === 'curriculum' ? activeLevelIndex : currentActiveLvl);
+      const code = `L${String(idx).padStart(2, '0')}`;
+      const cleanName = s.subject.replace(/^Level\s*\d+:\s*/i, '');
+      const statusLabel = isComplete ? '✓' : (p.pct > 0 ? `${p.pct}%` : '—');
+      return `
+        <button type="button"
+                class="route-stop ${isCurrent ? 'is-current' : ''} ${isComplete ? 'is-completed' : ''} ${isInProg ? 'is-inprogress' : ''}"
+                style="--stop-color:${isComplete ? 'var(--success)' : phase.color}"
+                onclick="navigateToLevel(${idx})"
+                title="Level ${idx}: ${esc(cleanName)} (${p.done}/${p.total})">
+          <span class="route-stop-fill" style="width:${p.pct}%"></span>
+          <span class="route-stop-row">
+            <span class="route-stop-code">${code}</span>
+            <span class="route-stop-pct">${statusLabel}</span>
+          </span>
+        </button>
+      `;
+    }).join('');
   }
 }
 
-// VIEW 1: INTERACTIVE 7-PHASE ROADMAP OVERVIEW
+// VIEW 1: ROUTE MAP (7-PHASE TIMETABLE PANELS)
 function renderRoadmapOverview() {
   const v2Stage = dataset.find(s => s.id === 'ai-v2');
   if (!v2Stage) return;
 
   const container = $('phase-bands-container');
   container.innerHTML = PHASES.map(phase => {
-    const phaseNodesHtml = phase.levels.map(lvlIdx => {
+    let phaseDone = 0;
+    let phaseTotal = 0;
+
+    const rowsHtml = phase.levels.map(lvlIdx => {
       const subj = v2Stage.subjects[lvlIdx];
       if (!subj) return '';
       const p = prog('subj', subj.id);
+      phaseDone += p.done;
+      phaseTotal += p.total;
+
       const isComplete = p.total && p.done === p.total;
       const isInProgress = p.done > 0 && p.done < p.total;
-      const statusClass = isComplete ? 'status-completed' : (isInProgress ? 'status-inprogress' : 'status-notstarted');
-      const statusText = isComplete ? 'Completed' : (isInProgress ? 'In Progress' : 'Not Started');
+      const statusClass = isComplete ? 'is-done' : (isInProgress ? 'is-run' : 'is-open');
+      const statusText = isComplete ? 'DONE' : (isInProgress ? 'IN RUN' : 'OPEN');
       const modCount = subj.sections.length;
       const cleanTitle = subj.subject.replace(/^Level\s*\d+:\s*/i, '');
+      const code = `L${String(lvlIdx).padStart(2, '0')}`;
 
       return `
-        <div class="level-card ${isComplete ? 'is-completed' : ''} ${lvlIdx === activeLevelIndex ? 'is-active' : ''}"
-             style="--p-color:${phase.color};--p-glow:${phase.glow}"
-             onclick="navigateToLevel(${lvlIdx})"
-             role="button"
-             tabindex="0">
-          <div>
-            <div class="level-card-top">
-              <span class="level-badge">${lvlIdx}</span>
-              <span class="level-status-pill ${statusClass}">${statusText}</span>
-            </div>
-            <div class="level-card-title">${esc(cleanTitle)}</div>
-          </div>
-          <div>
-            <div class="level-card-meta">
-              <span>${modCount} modules</span>
-              <span>${p.pct}% (${p.done}/${p.total})</span>
-            </div>
-            <div class="level-mini-bar">
-              <div class="level-mini-bar-fill" style="width:${p.pct}%"></div>
-            </div>
-          </div>
-        </div>
+        <button type="button"
+                class="sched-row ${lvlIdx === activeLevelIndex ? 'is-active' : ''}"
+                style="--p-color:${phase.color}"
+                onclick="navigateToLevel(${lvlIdx})">
+          <span class="sched-code">${code}</span>
+          <span class="sched-title-wrap">
+            <span class="sched-title">${esc(cleanTitle)}</span>
+            <span class="sched-meta" style="display:block">${modCount} modules &middot; ${p.pct}%</span>
+          </span>
+          <span class="sched-count tabular">${p.done} / ${p.total}</span>
+          <span class="sched-status ${statusClass}">${statusText}</span>
+          ${p.pct > 0 ? `<span class="sched-row-prog" style="width:${p.pct}%"></span>` : ''}
+        </button>
       `;
     }).join('');
 
     return `
-      <section class="phase-band" style="--p-color:${phase.color};--p-glow:${phase.glow}">
-        <div class="band-gutter">
-          <div>
-            <span class="band-chip">Phase ${phase.num}</span>
-            <h3 class="band-name">${esc(phase.name)}</h3>
-            <p class="band-range">${esc(phase.range)}</p>
-            <p class="band-theme">${esc(phase.theme)}</p>
+      <section class="sched-panel" style="--p-color:${phase.color}">
+        <header class="sched-head">
+          <div class="sched-head-left">
+            <h3 class="sched-head-title">
+              <span class="phase-swatch" aria-hidden="true"></span>
+              <span>Phase ${phase.num} &middot; ${esc(phase.name)}</span>
+            </h3>
+            <p class="sched-head-sub">${esc(phase.theme)}</p>
           </div>
-          <div class="band-sessions">${esc(phase.sessions)}</div>
-        </div>
-        <div class="band-nodes-grid">${phaseNodesHtml}</div>
+          <div class="sched-head-right">
+            <div class="sched-sessions">${esc(phase.sessions)}</div>
+            <div class="sched-ratio tabular">${phaseDone} / ${phaseTotal}</div>
+          </div>
+        </header>
+        <div class="sched-rows">${rowsHtml}</div>
       </section>
     `;
   }).join('');
@@ -3091,48 +3196,49 @@ function renderCurriculum() {
   const v2Stage = dataset.find(s => s.id === 'ai-v2');
   if (!v2Stage) return;
 
-  // Render left rail
   const rail = $('curriculum-level-rail');
   rail.innerHTML = v2Stage.subjects.map((s, idx) => {
     const p = prog('subj', s.id);
     const cleanTitle = s.subject.replace(/^Level\s*\d+:\s*/i, '');
     const phase = PHASES.find(ph => ph.levels.includes(idx)) || PHASES[0];
     const isSel = (idx === activeLevelIndex);
+    const code = `L${String(idx).padStart(2, '0')}`;
     return `
-      <button class="level-nav-item ${isSel ? 'is-selected' : ''}"
-              onclick="navigateToLevel(${idx})"
-              style="${isSel ? `--primary:${phase.color}` : ''}">
+      <button type="button"
+              class="level-nav-item ${isSel ? 'is-selected' : ''}"
+              onclick="navigateToLevel(${idx})">
         <div class="level-nav-left">
-          <span class="level-nav-num" style="color:${phase.color}">${idx}</span>
+          <span class="level-nav-num" style="color:${phase.color}">${code}</span>
           <span class="level-nav-title">${esc(cleanTitle)}</span>
         </div>
-        <span class="level-nav-pct">${p.pct}%</span>
+        <span class="level-nav-pct tabular">${p.pct}%</span>
       </button>
     `;
   }).join('');
 
-  // Render main level view
   const activeSubj = v2Stage.subjects[activeLevelIndex];
   if (!activeSubj) return;
   const phase = PHASES.find(ph => ph.levels.includes(activeLevelIndex)) || PHASES[0];
   const p = prog('subj', activeSubj.id);
   const cleanTitle = activeSubj.subject.replace(/^Level\s*\d+:\s*/i, '');
 
+  const allExpanded = activeSubj.sections.length > 0 && activeSubj.sections.every(s => openModules.has(s.id));
+
   const modulesHtml = activeSubj.sections.map(sec => {
     const sp = prog('sec', sec.id);
-    const isCapstone = sec.title.includes('') || sec.title.toLowerCase().includes('capstone');
+    const isCapstone = sec.title.toLowerCase().includes('capstone') || sec.title.includes('⭐');
     const isAllDone = sp.total && sp.done === sp.total;
     const isOpen = openModules.has(sec.id);
+    const parsed = parseModuleTitle(sec.title, isCapstone);
 
-    const topicsHtml = sec.topics.map(t => {
+    const visibleTopics = hideCompleted
+      ? sec.topics.filter(t => !allChecked[tid(sec.id, t)])
+      : sec.topics;
+    const hiddenCount = sec.topics.length - visibleTopics.length;
+
+    const topicsHtml = visibleTopics.map(t => {
       const id = tid(sec.id, t);
-      const isChecked = !!allChecked[id];
-      return `
-        <label class="topic-label-item ${isChecked ? 'done' : ''}" onclick="event.preventDefault();toggleTopic('${esc(id)}','ai-v2')">
-          <input type="checkbox" ${isChecked ? 'checked' : ''} data-tid="${esc(id)}">
-          <span class="topic-text-content">${esc(t)}</span>
-        </label>
-      `;
+      return renderTopicRow(id, 'ai-v2', formatTopicHtml(t));
     }).join('');
 
     return `
@@ -3140,20 +3246,23 @@ function renderCurriculum() {
                ontoggle="if(this.open){openModules.add('${esc(sec.id)}')}else{openModules.delete('${esc(sec.id)}')}">
         <summary class="module-summary">
           <div class="mod-summary-left">
-            <span class="mod-id-tag" style="${isCapstone ? 'color:#f59e0b;border-color:rgba(245,158,11,0.4)' : ''}">
-              ${isCapstone ? 'CAPSTONE' : 'MODULE'}
-            </span>
-            <span class="mod-name-title">${esc(sec.title)}</span>
+            <span class="mod-id-tag ${isCapstone ? 'is-capstone' : ''}">${esc(parsed.code)}</span>
+            <span class="mod-name-title">${esc(parsed.name)}</span>
           </div>
           <div class="mod-summary-right">
-            <span class="mod-progress-tag">${sp.done}/${sp.total}</span>
-            <span class="mod-chevron" aria-hidden="true"></span>
+            ${parsed.sess ? `<span class="mod-sess-meta">${esc(parsed.sess)}</span>` : ''}
+            <span class="mod-progress-tag tabular ${isAllDone ? 'is-done' : ''}">${sp.done}/${sp.total}</span>
+            <svg class="mod-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
           </div>
         </summary>
         <div class="module-body">
-          <div class="mod-topics-list">${topicsHtml}</div>
+          <div class="mod-topics-list">
+            ${topicsHtml}
+            ${hiddenCount > 0 ? `<div class="hidden-topics-note">${hiddenCount} completed topic${hiddenCount === 1 ? '' : 's'} hidden (press <span class="shortcut-kbd">h</span> to show).</div>` : ''}
+          </div>
           <div class="mod-actions-row">
-            <button class="btn-secondary" onclick="markAll('${esc(sec.id)}','ai-v2',${!isAllDone})">
+            <span class="mod-actions-hint">j / k to move &middot; Space to check</span>
+            <button type="button" class="btn-secondary" onclick="markAll('${esc(sec.id)}','ai-v2',${!isAllDone})">
               ${isAllDone ? 'Unmark Module' : 'Mark Module Done'}
             </button>
           </div>
@@ -3164,22 +3273,21 @@ function renderCurriculum() {
 
   const main = $('curriculum-main-content');
   main.innerHTML = `
-    <div class="level-hero-banner" id="level-card-target-${activeLevelIndex}" style="--primary:${phase.color}">
-      <div class="level-hero-top">
-        <div class="level-hero-eyebrow">
-          <span>Level ${activeLevelIndex}</span>
-          <span>·</span>
-          <span>Phase ${phase.num}: ${phase.name}</span>
+    <div class="level-header-sheet" id="level-card-target-${activeLevelIndex}">
+      <div class="level-header-top">
+        <div>
+          <h2 class="level-header-title">L${String(activeLevelIndex).padStart(2, '0')} &middot; ${esc(cleanTitle)}</h2>
+          <p class="level-header-sub">Phase ${phase.num}: ${esc(phase.name)} &middot; ${activeSubj.sections.length} modules &middot; ${p.done} of ${p.total} topics completed</p>
         </div>
-        <div class="filter-pill" style="font-family:var(--font-mono);font-size:12px">
-          ${activeSubj.sections.length} Modules · ${p.done}/${p.total} Completed
+        <div class="level-header-controls">
+          <button type="button" class="btn-secondary" onclick="toggleAllModulesInActiveLevel(${!allExpanded})">
+            ${allExpanded ? 'Collapse all' : 'Expand all'}
+          </button>
         </div>
       </div>
-      <h2 class="level-hero-title">${esc(cleanTitle)}</h2>
-      <p class="level-hero-desc">Master every module and practical milestone below. Check off items as you prove your mastery in code.</p>
-      <div class="level-hero-progress-row">
-        <div class="stat-bar" style="flex:1"><div class="stat-bar-fill" style="width:${p.pct}%;background:${phase.color}"></div></div>
-        <span style="font-family:var(--font-mono);font-size:13px;font-weight:600">${p.pct}%</span>
+      <div class="level-header-bar-row">
+        <div class="stat-bar"><div class="stat-bar-fill" style="width:${p.pct}%;background:${phase.color}"></div></div>
+        <span class="mono" style="font-size:12.5px;font-weight:700">${p.pct}%</span>
       </div>
     </div>
     <div class="modules-container">${modulesHtml}</div>
@@ -3193,22 +3301,19 @@ function renderTracks() {
     const p = trackProg(t);
     const isAct = (t.id === currentTrackId);
     return `
-      <div class="track-card ${isAct ? 'is-active' : ''}" onclick="currentTrackId='${t.id}';renderTracks();">
+      <button type="button" class="track-card ${isAct ? 'is-active' : ''}" onclick="currentTrackId='${t.id}';renderTracks();">
         <div>
           <div class="track-card-head">
             <span class="track-card-title">${esc(t.label)}</span>
-            <span style="font-family:var(--font-mono);font-size:12.5px;font-weight:700">${p}%</span>
+            <span class="mono" style="font-size:12.5px;font-weight:700">${p}%</span>
           </div>
           <p class="track-card-desc">${esc(t.desc)}</p>
         </div>
-        <div>
-          <div class="stat-bar"><div class="stat-bar-fill" style="width:${p}%"></div></div>
-        </div>
-      </div>
+        <div class="stat-bar"><div class="stat-bar-fill" style="width:${p}%"></div></div>
+      </button>
     `;
   }).join('');
 
-  // Render selected track detail
   const tr = curTrack();
   const detail = $('tracks-detail-container');
   detail.innerHTML = tr.stages.map(sid => {
@@ -3221,27 +3326,29 @@ function renderTracks() {
       const sectionsHtml = subj.sections.map(sec => {
         const secp = prog('sec', sec.id);
         const isAllDone = secp.total && secp.done === secp.total;
-        const topicsHtml = sec.topics.map(t => {
+        const visibleTopics = hideCompleted
+          ? sec.topics.filter(t => !allChecked[tid(sec.id, t)])
+          : sec.topics;
+        const hiddenCount = sec.topics.length - visibleTopics.length;
+        const topicsHtml = visibleTopics.map(t => {
           const id = tid(sec.id, t);
-          const isChecked = !!allChecked[id];
-          return `
-            <label class="topic-label-item ${isChecked ? 'done' : ''}" onclick="event.preventDefault();toggleTopic('${esc(id)}','${esc(sid)}')">
-              <input type="checkbox" ${isChecked ? 'checked' : ''} data-tid="${esc(id)}">
-              <span class="topic-text-content">${esc(t)}</span>
-            </label>
-          `;
+          return renderTopicRow(id, sid, formatTopicHtml(t));
         }).join('');
 
         return `
-          <details class="module-card" id="sec-module-${esc(sec.id)}" style="margin-bottom:10px">
+          <details class="module-card" id="sec-module-${esc(sec.id)}">
             <summary class="module-summary">
               <span class="mod-name-title">${esc(sec.title)}</span>
-              <span class="mod-progress-tag">${secp.done}/${secp.total}</span>
+              <span class="mod-progress-tag tabular ${isAllDone ? 'is-done' : ''}">${secp.done}/${secp.total}</span>
             </summary>
             <div class="module-body">
-              <div class="mod-topics-list">${topicsHtml}</div>
+              <div class="mod-topics-list">
+                ${topicsHtml}
+                ${hiddenCount > 0 ? `<div class="hidden-topics-note">${hiddenCount} completed topic${hiddenCount === 1 ? '' : 's'} hidden.</div>` : ''}
+              </div>
               <div class="mod-actions-row">
-                <button class="btn-secondary" onclick="markAll('${esc(sec.id)}','${esc(sid)}',${!isAllDone})">
+                <span class="mod-actions-hint">j / k to move &middot; Space to check</span>
+                <button type="button" class="btn-secondary" onclick="markAll('${esc(sec.id)}','${esc(sid)}',${!isAllDone})">
                   ${isAllDone ? 'Unmark Module' : 'Mark Module Done'}
                 </button>
               </div>
@@ -3251,12 +3358,12 @@ function renderTracks() {
       }).join('');
 
       return `
-        <details class="module-card" style="margin-bottom:16px;background:var(--surf-raised)" open>
-          <summary class="module-summary" style="background:var(--surf)">
-            <span class="mod-name-title" style="font-size:16px"><b>${esc(subj.subject)}</b></span>
-            <span class="mod-progress-tag">${subjp.pct}% (${subjp.done}/${subjp.total})</span>
+        <details class="module-card" open>
+          <summary class="module-summary">
+            <span class="mod-name-title">${esc(subj.subject)}</span>
+            <span class="mod-progress-tag tabular">${subjp.pct}% (${subjp.done}/${subjp.total})</span>
           </summary>
-          <div style="padding:16px">
+          <div style="padding:12px 14px;display:flex;flex-direction:column;gap:8px;background:var(--bg-gutter)">
             ${sectionsHtml}
           </div>
         </details>
@@ -3264,15 +3371,15 @@ function renderTracks() {
     }).join('');
 
     return `
-      <section style="margin-top:24px;background:var(--surf);border:1px solid var(--border);border-radius:var(--r-xl);padding:24px">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+      <section class="track-stage-block">
+        <header class="track-stage-head">
           <div>
-            <h3 style="font-family:var(--font-display);font-size:19px">${esc(st.label)}</h3>
-            <span style="font-size:13px;color:var(--text-muted)">${st.subjects.length} subjects · ${sp.done}/${sp.total} topics</span>
+            <h3 class="track-stage-title">${esc(st.label)}</h3>
+            <span style="font-size:12.5px;color:var(--text-muted)">${st.subjects.length} subjects &middot; ${sp.done}/${sp.total} topics</span>
           </div>
-          <span style="font-family:var(--font-mono);font-size:16px;font-weight:700">${sp.pct}%</span>
-        </div>
-        ${subjectsHtml}
+          <span class="mono" style="font-size:13.5px;font-weight:600">${sp.pct}%</span>
+        </header>
+        <div class="track-stage-body">${subjectsHtml}</div>
       </section>
     `;
   }).join('');
@@ -3292,27 +3399,38 @@ function renderCompanionContent() {
     const unitsHtml = subj.sections.map(sec => {
       const sp = prog('sec', sec.id);
       const isAllDone = sp.total && sp.done === sp.total;
-      const topicsHtml = sec.topics.map(t => {
+      const isOpen = openModules.has(sec.id);
+      const parsed = parseModuleTitle(sec.title, false);
+      const visibleTopics = hideCompleted
+        ? sec.topics.filter(t => !allChecked[tid(sec.id, t)])
+        : sec.topics;
+      const hiddenCount = sec.topics.length - visibleTopics.length;
+      const topicsHtml = visibleTopics.map(t => {
         const id = tid(sec.id, t);
-        const isChecked = !!allChecked[id];
-        return `
-          <label class="topic-label-item ${isChecked ? 'done' : ''}" onclick="event.preventDefault();toggleTopic('${esc(id)}','ai-v2-companion')">
-            <input type="checkbox" ${isChecked ? 'checked' : ''} data-tid="${esc(id)}">
-            <span class="topic-text-content">${esc(t)}</span>
-          </label>
-        `;
+        return renderTopicRow(id, 'ai-v2-companion', formatTopicHtml(t));
       }).join('');
 
       return `
-        <details class="module-card" style="margin-bottom:12px">
+        <details class="module-card" id="sec-module-${esc(sec.id)}" ${isOpen ? 'open' : ''}
+                 ontoggle="if(this.open){openModules.add('${esc(sec.id)}')}else{openModules.delete('${esc(sec.id)}')}">
           <summary class="module-summary">
-            <span class="mod-name-title">${esc(sec.title)}</span>
-            <span class="mod-progress-tag">${sp.done}/${sp.total}</span>
+            <div class="mod-summary-left">
+              <span class="mod-id-tag">${esc(parsed.code)}</span>
+              <span class="mod-name-title">${esc(parsed.name)}</span>
+            </div>
+            <div class="mod-summary-right">
+              <span class="mod-progress-tag tabular ${isAllDone ? 'is-done' : ''}">${sp.done}/${sp.total}</span>
+              <svg class="mod-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+            </div>
           </summary>
           <div class="module-body">
-            <div class="mod-topics-list">${topicsHtml}</div>
+            <div class="mod-topics-list">
+              ${topicsHtml}
+              ${hiddenCount > 0 ? `<div class="hidden-topics-note">${hiddenCount} completed topic${hiddenCount === 1 ? '' : 's'} hidden.</div>` : ''}
+            </div>
             <div class="mod-actions-row">
-              <button class="btn-secondary" onclick="markAll('${esc(sec.id)}','ai-v2-companion',${!isAllDone})">
+              <span class="mod-actions-hint">j / k to move &middot; Space to check</span>
+              <button type="button" class="btn-secondary" onclick="markAll('${esc(sec.id)}','ai-v2-companion',${!isAllDone})">
                 ${isAllDone ? 'Unmark Unit' : 'Mark Unit Done'}
               </button>
             </div>
@@ -3322,26 +3440,25 @@ function renderCompanionContent() {
     }).join('');
 
     main.innerHTML = `
-      <div style="margin-bottom:20px;display:flex;justify-content:space-between;align-items:center;background:var(--surf);padding:16px 20px;border-radius:var(--r-lg);border:1px solid var(--border)">
+      <div class="companion-summary-bar">
         <div>
-          <h3 style="font-family:var(--font-display);font-size:18px">100 Days of Production AI Engineering</h3>
-          <p style="font-size:13.5px;color:var(--text-dim)">6 sequential modules across 100 consecutive days (86 daily units with try-it challenges).</p>
+          <h3>100 Days of Production AI Engineering</h3>
+          <p>86 daily units across 6 accelerated modules.</p>
         </div>
-        <span style="font-family:var(--font-mono);font-size:16px;font-weight:700">${p.pct}% (${p.done}/${p.total})</span>
+        <span class="mono" style="font-size:14px;font-weight:600">${p.pct}% (${p.done}/${p.total})</span>
       </div>
-      <div>${unitsHtml}</div>
+      <div class="modules-container">${unitsHtml}</div>
     `;
   } else if (companionSubTab === 'projects') {
     const subj = compStage.subjects.find(s => s.id === 'v2x-projects');
     const sec = subj ? subj.sections[0] : null;
     const p = sec ? prog('sec', sec.id) : { done: 0, total: 0, pct: 0 };
 
-    // 12 Projects organized into 3 Tiers
     const PROJECT_TIERS = [
       {
         tier: 'Tier 1: Foundational Systems & Core APIs',
         badge: 'Foundations',
-        color: '#2563eb',
+        color: 'var(--phase-1)',
         desc: 'Deterministic schema validation, local document ingestion pipelines, and sandboxed developer agents.',
         projects: [
           { num: 1, title: 'Structured Document & Invoice Extraction', range: [0, 4] },
@@ -3353,7 +3470,7 @@ function renderCompanionContent() {
       {
         tier: 'Tier 2: Production Core & Agentic Workflows',
         badge: 'Production',
-        color: '#0d9488',
+        color: 'var(--phase-2)',
         desc: 'Real-time low latency streaming, multimodal visual search, semantic contract comparison, and browser agents.',
         projects: [
           { num: 5, title: 'Real-Time Voice AI Call & Booking Assistant', range: [16, 20] },
@@ -3365,7 +3482,7 @@ function renderCompanionContent() {
       {
         tier: 'Tier 3: Frontier Capstones & Enterprise Infrastructure',
         badge: 'Enterprise',
-        color: '#16a34a',
+        color: 'var(--phase-3)',
         desc: 'Domain-specific SLM fine-tuning with LoRA, production MCP server ecosystem, persistent memory, and LLM gateways.',
         projects: [
           { num: 9, title: 'Domain-Specific Fine-Tuned Specialist (LoRA)', range: [32, 37] },
@@ -3386,22 +3503,20 @@ function renderCompanionContent() {
         tierDone += prjDone;
         tierTotal += prjTotal;
 
-        const critHtml = criteria.map((c) => {
+        const visibleCrit = hideCompleted
+          ? criteria.filter(c => !allChecked[tid(sec.id, c)])
+          : criteria;
+
+        const critHtml = visibleCrit.map(c => {
           const id = tid(sec.id, c);
-          const isChecked = !!allChecked[id];
-          return `
-            <label class="topic-label-item ${isChecked ? 'done' : ''}" style="margin-bottom:6px" onclick="event.preventDefault();toggleTopic('${esc(id)}','ai-v2-companion')">
-              <input type="checkbox" ${isChecked ? 'checked' : ''} data-tid="${esc(id)}">
-              <span class="topic-text-content">${esc(c)}</span>
-            </label>
-          `;
+          return renderTopicRow(id, 'ai-v2-companion', formatTopicHtml(c));
         }).join('');
 
         return `
           <div class="project-card-unit">
             <div class="project-unit-title">
-              <span><b>Project ${prj.num}:</b> ${esc(prj.title)}</span>
-              <span class="mod-progress-tag">${prjDone}/${prjTotal}</span>
+              <span>Project ${prj.num}: ${esc(prj.title)}</span>
+              <span class="mod-progress-tag tabular ${prjDone === prjTotal ? 'is-done' : ''}">${prjDone}/${prjTotal}</span>
             </div>
             <div class="mod-topics-list">${critHtml}</div>
           </div>
@@ -3413,13 +3528,13 @@ function renderCompanionContent() {
         <div class="tier-section">
           <div class="tier-header">
             <div>
-              <span class="tier-badge" style="background:${tierObj.color}22;color:${tierObj.color};border:1px solid ${tierObj.color}44">${tierObj.badge}</span>
+              <span class="tier-badge" style="color:${tierObj.color}">${tierObj.badge}</span>
               <h3 class="tier-title">${esc(tierObj.tier)}</h3>
               <p class="tier-desc">${esc(tierObj.desc)}</p>
             </div>
-            <div style="text-align:right">
-              <span style="font-family:var(--font-mono);font-size:15px;font-weight:700">${tierPct}%</span>
-              <div style="font-size:12px;color:var(--text-muted)">${tierDone}/${tierTotal} criteria</div>
+            <div style="text-align:right;flex-shrink:0">
+              <span class="mono" style="font-size:14px;font-weight:700">${tierPct}%</span>
+              <div style="font-size:12px;color:var(--text-muted)" class="tabular">${tierDone}/${tierTotal} criteria</div>
             </div>
           </div>
           <div>${projsHtml}</div>
@@ -3428,12 +3543,12 @@ function renderCompanionContent() {
     }).join('');
 
     main.innerHTML = `
-      <div style="margin-bottom:20px;display:flex;justify-content:space-between;align-items:center;background:var(--surf);padding:16px 20px;border-radius:var(--r-lg);border:1px solid var(--border)">
+      <div class="companion-summary-bar">
         <div>
-          <h3 style="font-family:var(--font-display);font-size:18px">12 Real-World Production Portfolio Projects</h3>
-          <p style="font-size:13.5px;color:var(--text-dim)">Grouped into 3 progressive tiers: Foundations, Production Core, and Frontier Capstones.</p>
+          <h3>12 Production Portfolio Projects</h3>
+          <p>Grouped into 3 progressive tiers: Foundations, Production Core, and Enterprise.</p>
         </div>
-        <span style="font-family:var(--font-mono);font-size:16px;font-weight:700">${p.pct}% (${p.done}/${p.total})</span>
+        <span class="mono" style="font-size:14px;font-weight:600">${p.pct}% (${p.done}/${p.total})</span>
       </div>
       <div>${tiersHtml}</div>
     `;
@@ -3442,12 +3557,11 @@ function renderCompanionContent() {
     const sec = subj ? subj.sections[0] : null;
     const p = sec ? prog('sec', sec.id) : { done: 0, total: 0, pct: 0 };
 
-    // 100 Questions organized into 4 Collapsible Categories
     const INTERVIEW_CATEGORIES = [
-      { id: 'cat-core', title: '1. Core LLM Concepts & Architecture', range: 'Q1 – Q25', slice: [0, 25] },
-      { id: 'cat-rag', title: '2. System Scenarios & RAG Architecture', range: 'Q26 – Q50', slice: [25, 50] },
-      { id: 'cat-eval', title: '3. Failure Modes, Evals & Debugging', range: 'Q51 – Q75', slice: [50, 75] },
-      { id: 'cat-defense', title: '4. Production Tradeoffs & Architecture Defense', range: 'Q76 – Q100', slice: [75, 100] }
+      { id: 'cat-core', title: '1. Core LLM Concepts & Architecture', range: 'Q1–Q25', slice: [0, 25] },
+      { id: 'cat-rag', title: '2. System Scenarios & RAG Architecture', range: 'Q26–Q50', slice: [25, 50] },
+      { id: 'cat-eval', title: '3. Failure Modes, Evals & Debugging', range: 'Q51–Q75', slice: [50, 75] },
+      { id: 'cat-defense', title: '4. Production Tradeoffs & Architecture Defense', range: 'Q76–Q100', slice: [75, 100] }
     ];
 
     const catsHtml = INTERVIEW_CATEGORIES.map(cat => {
@@ -3460,32 +3574,28 @@ function renderCompanionContent() {
       const qHtml = qTopics.map((t, idx) => {
         const qNum = cat.slice[0] + idx + 1;
         const id = tid(sec.id, t);
-        const isChecked = !!allChecked[id];
-        return `
-          <label class="topic-label-item ${isChecked ? 'done' : ''}" style="margin-bottom:8px" onclick="event.preventDefault();toggleTopic('${esc(id)}','ai-v2-companion')">
-            <input type="checkbox" ${isChecked ? 'checked' : ''} data-tid="${esc(id)}">
-            <span class="topic-text-content"><b>Q${qNum}:</b> ${esc(t)}</span>
-          </label>
-        `;
+        if (hideCompleted && allChecked[id]) return '';
+        return renderTopicRow(id, 'ai-v2-companion', `<span class="topic-lead-bold mono" style="margin-right:6px">Q${qNum}</span>${formatTopicHtml(t)}`);
       }).join('');
 
       return `
-        <details class="module-card" id="sec-module-${esc(cat.id)}" style="margin-bottom:14px" ${isCatOpen ? 'open' : ''}
+        <details class="module-card" id="sec-module-${esc(cat.id)}" ${isCatOpen ? 'open' : ''}
                  ontoggle="if(this.open){openModules.add('${esc(cat.id)}')}else{openModules.delete('${esc(cat.id)}')}">
           <summary class="module-summary">
             <div class="mod-summary-left">
               <span class="mod-id-tag">${cat.range}</span>
-              <span class="mod-name-title"><b>${esc(cat.title)}</b></span>
+              <span class="mod-name-title">${esc(cat.title)}</span>
             </div>
             <div class="mod-summary-right">
-              <span class="mod-progress-tag">${catDone}/${catTotal}</span>
-              <span class="mod-chevron" aria-hidden="true"></span>
+              <span class="mod-progress-tag tabular ${isAllDone ? 'is-done' : ''}">${catDone}/${catTotal}</span>
+              <svg class="mod-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
             </div>
           </summary>
           <div class="module-body">
-            <div class="mod-topics-list" style="padding:14px 18px">${qHtml}</div>
+            <div class="mod-topics-list">${qHtml}</div>
             <div class="mod-actions-row">
-              <button class="btn-secondary" onclick="markAllInterviewCategory('${esc(sec.id)}', ${cat.slice[0]}, ${cat.slice[1]}, ${!isAllDone})">
+              <span class="mod-actions-hint">j / k to move &middot; Space to check</span>
+              <button type="button" class="btn-secondary" onclick="markAllInterviewCategory('${esc(sec.id)}', ${cat.slice[0]}, ${cat.slice[1]}, ${!isAllDone})">
                 ${isAllDone ? 'Unmark Category' : 'Mark Category Done'}
               </button>
             </div>
@@ -3495,14 +3605,14 @@ function renderCompanionContent() {
     }).join('');
 
     main.innerHTML = `
-      <div style="margin-bottom:20px;display:flex;justify-content:space-between;align-items:center;background:var(--surf);padding:16px 20px;border-radius:var(--r-lg);border:1px solid var(--border)">
+      <div class="companion-summary-bar">
         <div>
-          <h3 style="font-family:var(--font-display);font-size:18px">100 Curated AI Engineer Interview Questions</h3>
-          <p style="font-size:13.5px;color:var(--text-dim)">Grouped into 4 categorized study modules with answer rubrics and progressive disclosure.</p>
+          <h3>100 AI Engineer Interview Questions</h3>
+          <p>Organized into 4 technical focus categories.</p>
         </div>
-        <span style="font-family:var(--font-mono);font-size:16px;font-weight:700">${p.pct}% (${p.done}/${p.total})</span>
+        <span class="mono" style="font-size:14px;font-weight:600">${p.pct}% (${p.done}/${p.total})</span>
       </div>
-      <div>${catsHtml}</div>
+      <div class="modules-container">${catsHtml}</div>
     `;
   }
 }
@@ -3514,7 +3624,7 @@ function renderSearch() {
   const countLabel = $('search-results-count');
 
   if (!q) {
-    countLabel.textContent = 'Enter keywords to search all 3,336 topics...';
+    countLabel.textContent = 'Enter keywords to search across all 3,336 topics.';
     list.innerHTML = '';
     return;
   }
@@ -3528,27 +3638,30 @@ function renderSearch() {
   countLabel.textContent = `${results.length} matching result${results.length === 1 ? '' : 's'} for "${esc(q)}"`;
 
   if (!results.length) {
-    list.innerHTML = '<p style="padding:24px 0;color:var(--text-muted);text-align:center">No topics match your search. Try different keywords.</p>';
+    list.innerHTML = '<p style="padding:28px 18px;color:var(--text-muted);text-align:center">No topics match that query. Clear the search or adjust Hide Done.</p>';
     return;
   }
 
-  list.innerHTML = results.slice(0, 200).map(i => {
-    const isChecked = !!allChecked[i.id];
-    return `
-      <div class="search-row-item">
-        <button class="search-crumb-btn" onclick="navigateToModule('${esc(i.stage.id)}','${esc(i.subj.id)}','${esc(i.sec.id)}')">
-          ${esc(i.stage.label)} &rsaquo; ${esc(i.subj.subject)} &rsaquo; ${esc(i.sec.title)}
-        </button>
-        <label class="topic-label-item ${isChecked ? 'done' : ''}" onclick="event.preventDefault();toggleTopic('${esc(i.id)}','${esc(i.stage.id)}')">
-          <input type="checkbox" ${isChecked ? 'checked' : ''} data-tid="${esc(i.id)}">
-          <span class="topic-text-content">${esc(i.topic)}</span>
-        </label>
-      </div>
-    `;
-  }).join('');
+  list.innerHTML = results.slice(0, 200).map(i => `
+    <div class="search-row-item">
+      <button type="button" class="search-crumb-btn" onclick="navigateToModule('${esc(i.stage.id)}','${esc(i.subj.id)}','${esc(i.sec.id)}')">
+        ${esc(i.stage.label)} &rsaquo; ${esc(i.subj.subject)} &rsaquo; ${esc(i.sec.title)}
+      </button>
+      ${renderTopicRow(i.id, i.stage.id, formatTopicHtml(i.topic))}
+    </div>
+  `).join('');
 }
 
-// VIEW 6: DASHBOARD MATRIX
+// VIEW 6: MATRIX
+function openMatrixStage(stageId) {
+  if (stageId === 'ai-v2') switchView('roadmap');
+  else if (stageId === 'ai-v2-companion') switchView('companion');
+  else if (stageId === 'ai-eng-track') { currentTrackId = 'ai1'; switchView('tracks'); }
+  else if (stageId === 'mle-track') { currentTrackId = 'ml'; switchView('tracks'); }
+  else if (stageId === 'research-track') { currentTrackId = 'rs'; switchView('tracks'); }
+  else { currentTrackId = 'common'; switchView('tracks'); }
+}
+
 function renderDashboard() {
   const container = $('dashboard-matrix-container');
   container.innerHTML = dataset.map(st => {
@@ -3556,27 +3669,27 @@ function renderDashboard() {
     const subjectsList = st.subjects.map(subj => {
       const sp = prog('subj', subj.id);
       return `
-        <div style="display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:var(--text-dim);margin-bottom:4px">
-          <span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:180px">${esc(subj.subject)}</span>
-          <span style="font-family:var(--font-mono)">${sp.pct}%</span>
+        <div class="dash-subj-row">
+          <span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(subj.subject)}</span>
+          <span class="mono" style="flex-shrink:0">${sp.pct}%</span>
         </div>
       `;
     }).join('');
 
     return `
-      <div class="dash-stage-card" onclick="if('${st.id}'==='ai-v2'){switchView('roadmap')}else{currentTrackId='common';switchView('tracks')}">
-        <div>
-          <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px">
-            <h4 style="font-family:var(--font-display);font-size:16px;font-weight:700">${esc(st.label)}</h4>
-            <span style="font-family:var(--font-mono);font-size:14px;font-weight:700">${p.pct}%</span>
+      <button type="button" class="dash-stage-card" onclick="openMatrixStage('${esc(st.id)}')">
+        <div class="dash-stage-head">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:8px">
+            <h4>${esc(st.label)}</h4>
+            <span class="mono" style="font-size:13.5px;font-weight:600">${p.pct}%</span>
           </div>
-          <div class="stat-bar" style="margin-bottom:12px"><div class="stat-bar-fill" style="width:${p.pct}%"></div></div>
-          <span style="font-size:12px;color:var(--text-muted)">${p.done} / ${p.total} topics completed${st.noPct ? ' (reference)' : ''}</span>
+          <div class="stat-bar" style="margin-bottom:8px"><div class="stat-bar-fill" style="width:${p.pct}%"></div></div>
+          <div style="font-size:12px;color:var(--text-muted)" class="tabular">${p.done} / ${p.total} topics${st.noPct ? ' (reference)' : ''}</div>
         </div>
-        <div style="border-top:1px solid var(--line);padding-top:10px;margin-top:6px">
+        <div class="dash-stage-body">
           ${subjectsList}
         </div>
-      </div>
+      </button>
     `;
   }).join('');
 }
@@ -3585,8 +3698,7 @@ function render() {
   recompute();
   renderHero();
 
-  // Stage 5: Update Hide Done count
-  const doneCount = Object.keys(allChecked).length;
+  const doneCount = Object.keys(allChecked).filter(k => allChecked[k]).length;
   const hideDoneLabel = $('hide-done-label');
   if (hideDoneLabel) {
     hideDoneLabel.textContent = doneCount > 0 ? `Hide Done (${doneCount})` : 'Hide Done';
@@ -3607,31 +3719,56 @@ function refresh() {
 // THEME & EVENT LISTENERS
 // ==========================================================================
 
+const THEMES = ['light', 'sepia', 'dark'];
+
 function applyTheme(theme) {
-  document.documentElement.setAttribute('data-theme', theme);
-  try { localStorage.setItem('campusx-theme', theme); } catch (_) {}
+  const valid = THEMES.includes(theme) ? theme : 'light';
+  document.documentElement.setAttribute('data-theme', valid);
+  try { localStorage.setItem('campusx-theme', valid); } catch (_) {}
   const btn = $('theme-toggle-btn');
   if (btn) {
-    if (theme === 'dark') {
-      btn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>';
-      btn.title = 'Switch to light theme (t)';
-      btn.setAttribute('aria-label', 'Switch to light theme');
+    if (valid === 'light') {
+      btn.innerHTML = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg><span>Paper</span>';
+      btn.title = 'Theme: Light Paper (click or press t for Sepia)';
+      btn.setAttribute('aria-label', 'Theme: Light Paper, switch to Sepia');
+    } else if (valid === 'sepia') {
+      btn.innerHTML = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span>Sepia</span>';
+      btn.title = 'Theme: Sepia (click or press t for Dark)';
+      btn.setAttribute('aria-label', 'Theme: Sepia, switch to Dark');
     } else {
-      btn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
-      btn.title = 'Switch to dark theme (t)';
-      btn.setAttribute('aria-label', 'Switch to dark theme');
+      btn.innerHTML = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><span>Night</span>';
+      btn.title = 'Theme: Night Reading (click or press t for Light Paper)';
+      btn.setAttribute('aria-label', 'Theme: Night Reading, switch to Light Paper');
     }
   }
 }
 
+function adjustFontSize(delta) {
+  const root = document.documentElement;
+  const cur = parseFloat(getComputedStyle(root).getPropertyValue('--text-body')) || 1.0625;
+  const next = Math.min(1.3125, Math.max(0.9375, +(cur + delta * 0.0625).toFixed(4)));
+  root.style.setProperty('--text-body', next + 'rem');
+  try { localStorage.setItem('campusx-fsize', String(next)); } catch (_) {}
+}
+
 $('theme-toggle-btn').addEventListener('click', () => {
-  const current = document.documentElement.getAttribute('data-theme') || 'dark';
-  applyTheme(current === 'dark' ? 'light' : 'dark');
+  const current = document.documentElement.getAttribute('data-theme') || 'light';
+  const next = THEMES[(THEMES.indexOf(current) + 1) % THEMES.length];
+  applyTheme(next);
 });
 
 $('toggle-hide-done').addEventListener('change', e => {
   hideCompleted = e.target.checked;
   render();
+});
+
+document.addEventListener('change', e => {
+  const inp = e.target;
+  if (inp && inp.matches && inp.matches('input[type="checkbox"][data-tid]')) {
+    const id = inp.getAttribute('data-tid');
+    const stId = inp.getAttribute('data-stage') || 'ai-v2';
+    toggleTopic(id, stId);
+  }
 });
 
 $('global-search-input').addEventListener('input', e => {
@@ -3641,20 +3778,6 @@ $('global-search-input').addEventListener('input', e => {
     else renderSearch();
   } else if (currentView === 'search') {
     switchView('roadmap');
-  }
-});
-
-window.addEventListener('keydown', e => {
-  if (e.key === 'Escape') {
-    const m = $('import-modal');
-    if (m && (!m.hidden || m.style.display !== 'none')) {
-      closeModal();
-      return;
-    }
-  }
-  if ((e.key === '/' || (e.key === 'k' && (e.metaKey || e.ctrlKey))) && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
-    e.preventDefault();
-    $('global-search-input').focus();
   }
 });
 
@@ -3711,14 +3834,10 @@ function closeModal() {
 
 $('open-import-btn').addEventListener('click', openModal);
 $('close-modal-btn').addEventListener('click', closeModal);
-const xClose = $('modal-x-close-btn');
-if (xClose) xClose.addEventListener('click', closeModal);
+$('modal-x-close-btn')?.addEventListener('click', closeModal);
 
-// Close on backdrop click (clicking outside the modal box)
 $('import-modal').addEventListener('click', e => {
-  if (e.target === $('import-modal')) {
-    closeModal();
-  }
+  if (e.target === $('import-modal')) closeModal();
 });
 
 $('export-progress-btn').addEventListener('click', () => {
@@ -3734,8 +3853,13 @@ $('export-progress-btn').addEventListener('click', () => {
   $('import-textarea').value = jsonStr;
   navigator.clipboard.writeText(jsonStr).then(() => {
     const msg = $('modal-feedback-msg');
-    msg.textContent = 'Progress JSON copied to clipboard!';
+    msg.textContent = 'Progress JSON copied to clipboard.';
     msg.style.color = 'var(--success)';
+    msg.style.display = 'block';
+  }).catch(() => {
+    const msg = $('modal-feedback-msg');
+    msg.textContent = 'Backup generated in the text box above — copy manually.';
+    msg.style.color = 'var(--text-muted)';
     msg.style.display = 'block';
   });
 });
@@ -3743,7 +3867,12 @@ $('export-progress-btn').addEventListener('click', () => {
 $('confirm-import-btn').addEventListener('click', () => {
   const val = $('import-textarea').value.trim();
   const msg = $('modal-feedback-msg');
-  if (!val) return;
+  if (!val) {
+    msg.textContent = 'Paste a valid JSON backup before restoring.';
+    msg.style.color = 'var(--danger)';
+    msg.style.display = 'block';
+    return;
+  }
   try {
     const parsed = JSON.parse(val);
     if (parsed.allChecked) {
@@ -3755,29 +3884,30 @@ $('confirm-import-btn').addEventListener('click', () => {
       dataset.forEach(st => saveStage(st.id));
       saveXP();
       refresh();
-      msg.textContent = 'Progress imported successfully!';
+      msg.textContent = 'Progress restored successfully.';
       msg.style.color = 'var(--success)';
       msg.style.display = 'block';
     } else {
-      msg.textContent = 'Invalid format: missing allChecked object.';
+      msg.textContent = 'Missing "allChecked" key in JSON backup.';
       msg.style.color = 'var(--danger)';
       msg.style.display = 'block';
     }
   } catch (err) {
-    msg.textContent = 'JSON Parse Error: ' + err.message;
+    msg.textContent = 'JSON parse error: ' + err.message;
     msg.style.color = 'var(--danger)';
     msg.style.display = 'block';
   }
 });
 
-// Keyboard Shortcuts Modal Management (Stage 3)
+// Keyboard Shortcuts Modal Management
 function openShortcutsModal() {
+  lastFocusedTrigger = document.activeElement;
   const m = $('shortcuts-modal');
   if (m) {
     m.hidden = false;
     m.style.display = 'flex';
     m.classList.add('is-open');
-    $('close-shortcuts-btn')?.focus();
+    requestAnimationFrame(() => $('close-shortcuts-btn')?.focus());
   }
 }
 
@@ -3787,6 +3917,10 @@ function closeShortcutsModal() {
     m.classList.remove('is-open');
     m.style.display = 'none';
     m.hidden = true;
+    if (lastFocusedTrigger && typeof lastFocusedTrigger.focus === 'function') {
+      lastFocusedTrigger.focus();
+      lastFocusedTrigger = null;
+    }
   }
 }
 
@@ -3797,16 +3931,16 @@ $('shortcuts-modal')?.addEventListener('click', (e) => {
   if (e.target === $('shortcuts-modal')) closeShortcutsModal();
 });
 
-// Power-User Keyboard Navigation Loop (Stage 3)
+// Power-User Keyboard Navigation Loop
 let activeKeyboardTopicIndex = -1;
 
 window.addEventListener('keydown', (e) => {
-  // If user is inside an input, textarea, or contentEditable, DO NOT intercept shortcuts
   const activeTag = document.activeElement ? document.activeElement.tagName.toLowerCase() : '';
-  const isInputActive = (activeTag === 'input' || activeTag === 'textarea' || activeTag === 'select' || document.activeElement?.isContentEditable);
+  const activeType = document.activeElement?.getAttribute?.('type') || '';
+  const isTextInput = ((activeTag === 'input' && activeType !== 'checkbox') || activeTag === 'textarea' || activeTag === 'select' || document.activeElement?.isContentEditable);
 
   if (e.key === 'Escape') {
-    if (isInputActive) {
+    if (isTextInput) {
       document.activeElement.blur();
       return;
     }
@@ -3815,18 +3949,16 @@ window.addEventListener('keydown', (e) => {
     return;
   }
 
-  if (isInputActive) {
+  if (isTextInput) {
     return;
   }
 
-  // Global search shortcut: / or Ctrl+K / Cmd+K
   if (e.key === '/' || ((e.ctrlKey || e.metaKey) && (e.key === 'k' || e.key === 'K'))) {
     e.preventDefault();
     $('global-search-input')?.focus();
     return;
   }
 
-  // Cheatsheet modal: ? (Shift+/)
   if (e.key === '?' || (e.key === '/' && e.shiftKey)) {
     e.preventDefault();
     const sm = $('shortcuts-modal');
@@ -3835,15 +3967,14 @@ window.addEventListener('keydown', (e) => {
     return;
   }
 
-  // Theme toggle: t
   if (e.key === 't' || e.key === 'T') {
     e.preventDefault();
-    const cur = document.documentElement.getAttribute('data-theme') || 'dark';
-    applyTheme(cur === 'dark' ? 'light' : 'dark');
+    const cur = document.documentElement.getAttribute('data-theme') || 'light';
+    const next = THEMES[(THEMES.indexOf(cur) + 1) % THEMES.length];
+    applyTheme(next);
     return;
   }
 
-  // Hide Done toggle: h
   if (e.key === 'h' || e.key === 'H') {
     e.preventDefault();
     const chk = $('toggle-hide-done');
@@ -3854,16 +3985,14 @@ window.addEventListener('keydown', (e) => {
     return;
   }
 
-  // Number keys 1-5 for Views
   if (e.key >= '1' && e.key <= '5') {
     e.preventDefault();
     const views = ['roadmap', 'curriculum', 'tracks', 'companion', 'dashboard'];
-    const targetView = views[parseInt(e.key) - 1];
+    const targetView = views[parseInt(e.key, 10) - 1];
     if (targetView) switchView(targetView);
     return;
   }
 
-  // Level switching: [ for previous level, ] for next level
   if (e.key === '[' || e.key === ']') {
     e.preventDefault();
     const delta = (e.key === '[') ? -1 : 1;
@@ -3872,12 +4001,9 @@ window.addEventListener('keydown', (e) => {
     return;
   }
 
-  // j / k / ArrowDown / ArrowUp for Topic Navigation
   if (e.key === 'j' || e.key === 'ArrowDown' || e.key === 'k' || e.key === 'ArrowUp') {
     e.preventDefault();
-    const visibleTopics = Array.from(document.querySelectorAll('.topic-label-item')).filter(el => {
-      return el.offsetParent !== null;
-    });
+    const visibleTopics = Array.from(document.querySelectorAll('.topic-label-item')).filter(el => el.offsetParent !== null);
     if (!visibleTopics.length) return;
 
     if (e.key === 'j' || e.key === 'ArrowDown') {
@@ -3897,22 +4023,20 @@ window.addEventListener('keydown', (e) => {
     return;
   }
 
-  // Space or x to toggle highlighted topic
   if (e.key === ' ' || e.key === 'x' || e.key === 'X') {
     const focused = document.querySelector('.topic-label-item.is-keyboard-focused') || document.activeElement?.closest('.topic-label-item');
     if (focused) {
       e.preventDefault();
       const input = focused.querySelector('input[data-tid]');
       if (input) {
-        const tid = input.getAttribute('data-tid');
-        const stageId = (currentView === 'curriculum') ? 'ai-v2' : (currentView === 'tracks') ? (curTrack()?.stages[0] || 'common-core') : 'ai-v2-companion';
-        toggleTopic(tid, stageId);
+        const id = input.getAttribute('data-tid');
+        const stId = input.getAttribute('data-stage') || 'ai-v2';
+        toggleTopic(id, stId);
       }
     }
     return;
   }
 
-  // Enter to toggle module accordion
   if (e.key === 'Enter') {
     const focused = document.querySelector('.topic-label-item.is-keyboard-focused') || document.activeElement?.closest('.module-card');
     if (focused) {
@@ -3929,14 +4053,18 @@ window.addEventListener('keydown', (e) => {
 // Initialization
 (function init() {
   closeModal();
-  let savedTheme = 'dark';
-  try { savedTheme = localStorage.getItem('campusx-theme') || 'dark'; } catch (_) {}
+  let savedTheme = 'light';
+  let savedFsize = '';
+  try {
+    savedTheme = localStorage.getItem('campusx-theme') || 'light';
+    savedFsize = localStorage.getItem('campusx-fsize') || '';
+  } catch (_) {}
+  if (savedFsize) document.documentElement.style.setProperty('--text-body', savedFsize + 'rem');
   applyTheme(savedTheme);
   loadAll();
   render();
 })();
 </script>
-<canvas id="milestone-confetti-canvas"></canvas>
 <div id="milestone-toast" class="milestone-toast" hidden></div>
 <div id="undo-toast" class="undo-toast" hidden></div>
 </body>
